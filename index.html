@@ -25,11 +25,10 @@
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:56px}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.85 "Gowun Batang",serif;word-break:keep-all;overflow-wrap:break-word}
-body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:
-  radial-gradient(55% 45% at 0% 8%,rgba(224,103,62,.13),transparent 70%),
-  radial-gradient(55% 50% at 100% 92%,rgba(134,187,167,.12),transparent 70%),
+body::before{transition:opacity .4s;content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+  radial-gradient(60% 50% at 0% 10%,rgba(224,103,62,var(--ga,.13)),transparent 70%),
+  radial-gradient(60% 55% at 100% 90%,rgba(134,187,167,var(--gb,.12)),transparent 70%),
   repeating-linear-gradient(90deg,rgba(255,255,255,.012) 0 1px,transparent 1px 4px)}
-body::after{content:"";position:fixed;top:0;bottom:0;left:50%;width:1px;z-index:-1;pointer-events:none;background:linear-gradient(transparent,rgba(224,103,62,.18) 25%,rgba(184,149,78,.22) 50%,rgba(134,187,167,.18) 75%,transparent)}
 a{color:inherit}
 img{max-width:100%;display:block}
 .wrap{max-width:1180px;margin:0 auto;padding:0 22px}
@@ -193,6 +192,44 @@ section{padding:70px 0 20px}
 .pn li b:not(.st){color:var(--ink)}
 .small{font-size:12.5px;color:var(--faint);margin-top:14px}
 
+
+/* ── 움직임 ── */
+.rv{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease}
+.rv.in,body.txedit .rv,.noanim .rv{opacity:1;transform:none}
+.port .fr::after{content:"";position:absolute;inset:0;pointer-events:none;transition:opacity .5s;opacity:0}
+.port.d .fr::after{background:linear-gradient(transparent 55%,rgba(224,103,62,.28))}
+.port.t .fr::after{background:linear-gradient(transparent 55%,rgba(134,187,167,.26))}
+.port .q{position:absolute;left:0;right:0;bottom:0;z-index:2;margin:0;padding:18px 18px 16px;font-size:15px;line-height:1.7;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.8);opacity:0;transform:translateY(8px);transition:.5s;pointer-events:none}
+.port:hover .q,.port.on .q,body.txedit .port .q{opacity:1;transform:none}
+.port:hover .fr::after,.port.on .fr::after{opacity:1}
+.port img{transition:transform 1.2s ease}
+.port:hover img{transform:scale(1.03)}
+.hgrid.ld .port.t,.hgrid.rd .port.d{opacity:.55;filter:saturate(.6)}
+.port{transition:opacity .5s,filter .5s}
+.dday{margin:16px auto 0;font-size:13px;color:var(--sub);border:1px solid var(--line);padding:6px 12px;display:inline-block}
+.dday b{font:700 18px "Noto Serif KR",serif;color:var(--gold);margin:0 3px}
+.same li{transition:background .3s}
+.same li:hover{background:linear-gradient(90deg,rgba(224,103,62,.1),transparent 40%,transparent 60%,rgba(134,187,167,.1))}
+.same li:hover i{color:var(--gold)}
+.dlg span{display:inline-block;opacity:0;transform:translateY(6px);transition:.5s}
+.dlg.in span{opacity:1;transform:none}
+body.txedit .dlg span,.noanim .dlg span{opacity:1;transform:none}
+.lvbar{display:flex;align-items:center;gap:6px;margin:0 0 18px;font-size:13px;color:var(--sub)}
+.lvbar button{font:inherit;background:none;border:1px solid var(--line);color:var(--sub);padding:3px 12px;cursor:pointer;letter-spacing:.1em}
+.lvbar button.on{border-color:var(--gold);color:var(--gold)}
+.lv{color:var(--ink);font-weight:600;transition:color .3s}
+.lv.flash{color:var(--gold)}
+.tlf{display:flex;gap:6px;margin:-8px 0 18px}
+.tlf button{font:inherit;font-size:13px;background:none;border:1px solid var(--line);color:var(--sub);padding:3px 12px;cursor:pointer}
+.tlf button.on{border-color:var(--gold);color:var(--gold)}
+.tl li{transition:opacity .4s}
+.tl li.dim{opacity:.18}
+.nextc{display:block;margin:10px auto 0;font:inherit;font-size:13px;background:none;border:1px solid var(--line);color:var(--sub);padding:5px 16px;cursor:pointer}
+.nextc:hover{color:var(--ink);border-color:var(--gold)}
+body.txedit .nextc{display:none}
+.chap summary{transition:background .3s}
+.chap summary:hover{background:rgba(255,255,255,.025)}
+@media (prefers-reduced-motion:reduce){.rv,.dlg span{opacity:1!important;transform:none!important;transition:none!important}}
 footer{padding:60px 0 80px;text-align:center;font-size:13px;color:var(--faint)}
 footer .end{font:italic 400 22px "IM Fell English",serif;margin-bottom:10px;background:linear-gradient(90deg,var(--ds),var(--ts));-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block}
 footer button{font:inherit;font-size:12px;background:none;border:1px solid var(--line);color:var(--faint);padding:3px 12px;cursor:pointer;margin-top:12px}
@@ -243,7 +280,6 @@ body.txedit [contenteditable]:focus{outline:2px solid var(--gold);background:rgb
   .tl li::before{left:4px}.tl .when{text-align:left}
   .chap summary{grid-template-columns:44px 1fr}.chap summary em{grid-column:2}
   .folio{padding:4px 4px 28px}
-  body::after{display:none}
   .sh .lead{margin-left:0;width:100%}
 }
 </style>
@@ -258,7 +294,7 @@ body.txedit [contenteditable]:focus{outline:2px solid var(--gold);background:rgb
 <header class="hero wrap" id="top">
   <div class="hgrid">
     <figure class="port d" data-slotbox>
-      <div class="fr"><img data-slot="hero-drake" data-cap="드레이크" src="img/drake-art.webp" alt="매를 데리고 바다를 보는 드레이크" style="object-position:40% 20%"></div>
+      <div class="fr"><img data-slot="hero-drake" data-cap="드레이크" src="img/drake-art.webp" alt="매를 데리고 바다를 보는 드레이크" style="object-position:40% 20%"><p class="q">"쓰러질 날이 정해져 있다면,<br>그 왕 옆이 아니라 너 옆에서."</p></div>
       <figcaption><strong>드레이크</strong><em>Drake</em></figcaption>
     </figure>
     <div class="mid">
@@ -269,9 +305,10 @@ body.txedit [contenteditable]:focus{outline:2px solid var(--gold);background:rgb
       <p class="lead">같은 날 태어나,<br>같은 날 쓰러지기로 했다.</p>
       <p class="sub">드레이크(Drake)와 타웰(Tawel). 드웰(dwell), 머무르다.<br>타웰이라는 이름은 그가 붙여 주었다.</p>
       <div class="tags"><span>#같은_배의_아이들</span><span>#같은_날_쓰러지리라</span><span>#1년에_하루</span></div>
+      <div><span class="dday" id="dday" title="5월 1일 벨테인">그녀가 땅을 밟는 날까지 <b>—</b>일</span></div>
     </div>
     <figure class="port t" data-slotbox>
-      <div class="fr"><img data-slot="hero-tawel" data-cap="타웰" src="img/tawel-portrait.webp" alt="바닷물에 허리까지 잠긴 타웰" style="object-position:55% 20%"></div>
+      <div class="fr"><img data-slot="hero-tawel" data-cap="타웰" src="img/tawel-portrait.webp" alt="바닷물에 허리까지 잠긴 타웰" style="object-position:55% 20%"><p class="q">"그 배, 진짜였어.<br>넌 혼자가 아니었어."</p></div>
       <figcaption><em>Tawel</em><strong>타웰</strong></figcaption>
     </figure>
   </div>
@@ -496,6 +533,7 @@ body.txedit [contenteditable]:focus{outline:2px solid var(--gold);background:rgb
 <!-- ════════ 연표 ════════ -->
 <section id="chron"><div class="wrap">
   <div class="sh"><span class="no">Annales</span><h2>연표</h2><p class="lead"><span class="src can">원작</span> 리버스: 1999 14장 기준 · <span class="src fan">드림</span> 설정</p></div>
+  <div class="tlf" role="group" aria-label="연표 보기"><button type="button" data-f="all" class="on">전체</button><button type="button" data-f="can">원작</button><button type="button" data-f="fan">드림</button></div>
   <ol class="tl">
     <li class="key"><div class="when"><b>6세기</b>5월 1일</div><div class="what"><h4>같은 날, 같은 배<span class="src fan">드림</span></h4><p>쌍둥이 오빠 모리엔 대신 5월제의 배에 실린 모르비드. 같은 배에 모드레드가 있었다.</p></div></li>
     <li><div class="when"><b>6세기</b>난파</div><div class="what"><h4>첫 번째 팅게드<span class="src fan">드림</span></h4><p>아기의 울음에 바다가 대답한다. 살려 주되, 땅을 얻지 못하리라.</p></div></li>
@@ -514,6 +552,7 @@ body.txedit [contenteditable]:focus{outline:2px solid var(--gold);background:rgb
 
 <section id="arcanum"><div class="wrap">
   <div class="sh"><span class="no">Arcanum</span><h2>마도술 비교</h2><p class="lead">불을 붙이는 쪽과 운명을 거는 쪽</p></div>
+  <div class="lvbar" role="group" aria-label="스킬 단계">주문 단계 <button type="button" data-lv="0">★</button><button type="button" data-lv="1">★★</button><button type="button" data-lv="2" class="on">★★★</button></div>
   <div class="vs" aria-hidden="true"><span></span><span>드레이크 · 야수 · 왕국의 헛된 꿈</span><span>타웰 · 천체 · 언약</span></div>
   <div class="quote2"><span></span><p>반역의 검은 그 무엇도 불사르지 않는다. 오직 단 하나, 반역자라는 이름만을 태울 뿐.</p><p>언약은 그 무엇도 묶지 않는다. 오직 단 하나, 말한 자의 시간만을 묶을 뿐.</p></div>
 
@@ -607,6 +646,34 @@ body.txedit [contenteditable]:focus{outline:2px solid var(--gold);background:rgb
     s.querySelector('.openAll').addEventListener('click',()=>cs.forEach(c=>c.open=true));
     s.querySelector('.closeAll').addEventListener('click',()=>cs.forEach(c=>c.open=false))});
 
+
+  // ── 움직임 ──
+  const root=document.documentElement;
+  // 표지: 마우스가 있는 쪽의 빛이 짙어진다
+  const hg=document.querySelector('.hgrid');
+  const glow=x=>{root.style.setProperty('--ga',(.05+.22*(1-x)).toFixed(3));root.style.setProperty('--gb',(.05+.22*x).toFixed(3))};
+  hg.addEventListener('pointermove',ev=>{const r=hg.getBoundingClientRect();const x=Math.min(1,Math.max(0,(ev.clientX-r.left)/r.width));glow(x);hg.classList.toggle('ld',x<.3);hg.classList.toggle('rd',x>.7)});
+  hg.addEventListener('pointerleave',()=>{glow(.5);hg.classList.remove('ld','rd')});
+  document.querySelectorAll('.port').forEach(f=>f.addEventListener('click',ev=>{if(ev.pointerType==='mouse'||document.body.classList.contains('txedit'))return;f.classList.toggle('on')}));
+  // 다음 벨테인(5월 1일)까지
+  (()=>{const el=document.getElementById('dday');const now=new Date();const k=new Date(now.getTime()+(now.getTimezoneOffset()+540)*60000);const y=k.getFullYear();const today=new Date(y,k.getMonth(),k.getDate());let t=new Date(y,4,1);
+    if(today.getMonth()===4&&today.getDate()===1){el.innerHTML='오늘은 벨테인. <b>그녀가 땅을 밟는 날</b>';return}
+    if(today>t)t=new Date(y+1,4,1);el.querySelector('b').textContent=Math.round((t-today)/864e5)})();
+  // 스크롤에 따라 떠오르기
+  const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'}):null;
+  document.querySelectorAll('.col,.term,.crow,.pn,.tl li,.strip li,.dlg').forEach((el,i)=>{if(!io){el.classList.add('in');return}if(!el.classList.contains('dlg'))el.classList.add('rv');el.style.transitionDelay=(i%4)*70+'ms';io.observe(el)});
+  document.querySelectorAll('.dlg span').forEach((sp,i)=>sp.style.transitionDelay=(i*.45)+'s');
+  // 다음 장으로
+  document.querySelectorAll('section').forEach(sec=>{const cs=[...sec.querySelectorAll('.chap')];cs.forEach((c,i)=>{if(i===cs.length-1)return;const b=document.createElement('button');b.type='button';b.className='nextc';b.textContent='다음 장 · '+cs[i+1].querySelector('summary span').textContent+' →';c.querySelector('.folio').append(b);b.addEventListener('click',()=>{c.open=false;cs[i+1].open=true;cs[i+1].scrollIntoView({behavior:'smooth',block:'start'})})})});
+  // 연표 거르기
+  document.querySelectorAll('.tlf button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tlf button').forEach(x=>x.classList.toggle('on',x===b));const f=b.dataset.f;document.querySelectorAll('.tl li').forEach(li=>li.classList.toggle('dim',f!=='all'&&!li.querySelector('.src.'+f)))}));
+  // 주문 단계: "200% / 300% / 500%" 를 고른 단계 하나로 보여 준다
+  let LV=2;const LVRE=/(\d+(?:\.\d+)?)(%?)\s*\/\s*(\d+(?:\.\d+)?)(%?)\s*\/\s*(\d+(?:\.\d+)?)(%?)/g;
+  function applyLv(){document.querySelectorAll('.cc li,.pn li').forEach(li=>{const w=document.createTreeWalker(li,NodeFilter.SHOW_TEXT);const ns=[];while(w.nextNode()){LVRE.lastIndex=0;if(!w.currentNode.parentElement.closest('.lv')&&LVRE.test(w.currentNode.data))ns.push(w.currentNode)}LVRE.lastIndex=0;
+    ns.forEach(n=>{const f=document.createDocumentFragment();let last=0;n.data.replace(LVRE,(m,a,p1,b,p2,c,p3,off)=>{f.append(n.data.slice(last,off));const sp=document.createElement('span');sp.className='lv';sp.dataset.full=m;sp.dataset.v=[a+(p1||p3),b+(p2||p3),c+p3].join('|');sp.textContent=sp.dataset.v.split('|')[LV];f.append(sp);last=off+m.length;return m});f.append(n.data.slice(last));n.replaceWith(f)})})}
+  function unLv(){document.querySelectorAll('.lv').forEach(sp=>sp.replaceWith(sp.dataset.full))}
+  document.querySelectorAll('.lvbar button').forEach(b=>b.addEventListener('click',()=>{LV=+b.dataset.lv;document.querySelectorAll('.lvbar button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.lv').forEach(sp=>{sp.textContent=sp.dataset.v.split('|')[LV];sp.classList.add('flash');setTimeout(()=>sp.classList.remove('flash'),500)})}));
+
   // ── 저장: GitHub 저장소(unpluggeddummy/Dwell)의 data.json 과 uploads/ 폴더 ──
   // 토큰은 이 브라우저 localStorage 에만 둔다. 파나모스·세기말의 방랑자에서 연결한 토큰이 있으면 그대로 쓴다.
   const OWNER='unpluggeddummy',REPO='Dwell',BR='main';
@@ -660,7 +727,7 @@ body.txedit [contenteditable]:focus{outline:2px solid var(--gold);background:rgb
   edForm.addEventListener('submit',ev=>{ev.preventDefault();const t=edTok.value.trim();try{t?localStorage.setItem('dwell.github',JSON.stringify({token:t})):localStorage.removeItem('dwell.github')}catch(e){}edTok.value='';edForm.hidden=true;location.reload()});
 
   // ── 글 고치기: 원래 글을 기준으로 바꾼 글을 data.json 의 text 에 저장 ──
-  const TX='.mid .eb,.mid .lead,.mid .sub,.tags span,.port figcaption strong,.port figcaption em,.strip span,.strip b,.strip em,.col .lab,.col h3,.col .epi,.col dt,.col dd,.say,.rel,.same span,.same i,.toward,.dlg,.term h4,.term .ln,.term p,.chap summary span,.chap summary em,.folio p,.folio blockquote,.tl .when,.tl .what h4,.tl .what p,.quote2 p,.cc .ck,.cc h4,.cc .fl,.cc li,.cn,.pn li,.small,.end';
+  const TX='.mid .eb,.mid .lead,.mid .sub,.tags span,.port figcaption strong,.port .q,.port figcaption em,.strip span,.strip b,.strip em,.col .lab,.col h3,.col .epi,.col dt,.col dd,.say,.rel,.same span,.same i,.toward,.dlg,.term h4,.term .ln,.term p,.chap summary span,.chap summary em,.folio p,.folio blockquote,.tl .when,.tl .what h4,.tl .what p,.quote2 p,.cc .ck,.cc h4,.cc .fl,.cc li,.cn,.pn li,.small,.end';
   const txEls=[...document.querySelectorAll(TX)].filter(el=>!el.closest('.slotctl,#txBar,#edForm,nav'));
   const hash=s=>{let h=5381;for(let i=0;i<s.length;i++)h=(h*33^s.charCodeAt(i))>>>0;return 't'+h.toString(36)};
   const seen={};
@@ -668,12 +735,12 @@ body.txedit [contenteditable]:focus{outline:2px solid var(--gold);background:rgb
   const clean=html=>{const d=document.createElement('div');d.innerHTML=html;
     const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===1){walk(c);const t=c.tagName;if(t==='BR'||t==='SMALL'||t==='STRONG'||t==='EM'||t==='B'||t==='I'){[...c.attributes].forEach(a=>c.removeAttribute(a.name))}else if(t==='SPAN'&&c.classList.contains('src')){[...c.attributes].forEach(a=>{if(a.name!=='class')c.removeAttribute(a.name)})}else if(t==='DIV'||t==='P'){c.replaceWith(...c.childNodes,document.createElement('br'))}else c.replaceWith(...c.childNodes)}else if(c.nodeType!==3)c.remove()})};
     walk(d);return d.innerHTML.replace(/(<br>)+$/,'').trim()};
-  function renderTexts(){const t=data.text||{},z=data.size||{};txEls.forEach(el=>{const v=t[el.dataset.k];el.innerHTML=v!=null?clean(v):el.dataset.o;const s=z[el.dataset.k];el.style.fontSize=s?(el.dataset.fs*s).toFixed(1)+'px':''})}
+  function renderTexts(){const t=data.text||{},z=data.size||{};txEls.forEach(el=>{const v=t[el.dataset.k];el.innerHTML=v!=null?clean(v):el.dataset.o;const s=z[el.dataset.k];el.style.fontSize=s?(el.dataset.fs*s).toFixed(1)+'px':''});if(!document.body.classList.contains('txedit'))applyLv()}
   const txBar=document.getElementById('txBar'),txBtn=document.getElementById('txBtn'),txSave=document.getElementById('txSave'),txCancel=document.getElementById('txCancel'),fsBar=document.getElementById('fsBar'),fsVal=document.getElementById('fsVal');
   const dirty=new Map(),dSize=new Map();let cur=null;
   const nDirty=()=>dirty.size+dSize.size;const cnt=()=>{txSave.textContent='저장 ('+nDirty()+')'};
-  const setMode=on=>{document.body.classList.toggle('txedit',on);txEls.forEach(el=>{if(on)el.setAttribute('contenteditable','true');else el.removeAttribute('contenteditable')});txBtn.hidden=on;txSave.hidden=!on;txCancel.hidden=!on;fsBar.hidden=!on;cnt()};
-  const multi='.folio p,.folio blockquote,.term p,.tl .what p,.col dd,.toward,.say,.rel,.dlg,.mid .lead,.mid .sub,.cc li,.pn li,.cn,.quote2 p';
+  const setMode=on=>{if(on)unLv();document.body.classList.toggle('txedit',on);if(!on)applyLv();txEls.forEach(el=>{if(on)el.setAttribute('contenteditable','true');else el.removeAttribute('contenteditable')});txBtn.hidden=on;txSave.hidden=!on;txCancel.hidden=!on;fsBar.hidden=!on;cnt()};
+  const multi='.port .q,.folio p,.folio blockquote,.term p,.tl .what p,.col dd,.toward,.say,.rel,.dlg,.mid .lead,.mid .sub,.cc li,.pn li,.cn,.quote2 p';
   txEls.forEach(el=>{el.addEventListener('focus',()=>{cur=el;showFs()});el.addEventListener('input',()=>{dirty.set(el.dataset.k,el);cnt()});
     el.addEventListener('click',ev=>{if(document.body.classList.contains('txedit')&&el.closest('summary'))ev.preventDefault()});
     el.addEventListener('keydown',ev=>{if(el.closest('summary')&&ev.key===' ')ev.stopPropagation();if(ev.key==='Enter'&&!ev.shiftKey&&!el.matches(multi)){ev.preventDefault();el.blur()}})});
