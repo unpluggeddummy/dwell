@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dwell · 드웰</title>
+<meta property="og:title" content="Dwell · 드웰">
+<meta property="og:description" content="같은 날 태어나, 같은 날 쓰러지기로 했다. 드레이크와 타웰.">
+<meta property="og:image" content="https://unpluggeddummy.github.io/Dwell/icon-512.png">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Serif+KR:wght@400;600;900&family=IM+Fell+English:ital@0;1&family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 두 시대의 겹침. 위는 1935년의 신문, 아래로 내려갈수록 천 년 전의 양피지로 젖어 든다.
+   COLOUR: 신문 #ebe5d4 + 먹 #1c1a16 / 양피지 #d8c59b + 갈색 잉크 #3a2716, 붉은 주서 #8a2d22, 금 #a3803a, 그녀의 눈빛 초록 #4d6b58.
+   TYPE: 신문 = Noto Serif KR, 필사본 = Gowun Batang, 라틴 문자 = IM Fell English.
+   LAYOUT: 마스트헤드·1면 → 인물 탐방(페어 시트) → 젖는 종이 → 용어 → 페어 서사 → 타웰의 장 → 연표 → 마도술 비교. */
+:root{
+  --paper:#ebe5d4;--paper2:#e2dbc6;--ink:#1c1a16;--ink2:#4a463d;--rule:#1c1a16;
+  --vel:#d8c59b;--vel2:#cdb684;--brown:#3a2716;--brown2:#6b4a2b;--red:#8a2d22;--gold:#a3803a;--green:#4d6b58;
+  --v:0;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:56px}
+body{margin:0;color:var(--ink);font:400 16px/1.8 "Noto Serif KR",serif;word-break:keep-all;overflow-wrap:break-word;background:var(--paper)}
+/* 두 겹의 바탕: 신문지 위로 양피지가 스크롤에 따라 떠오른다 */
+.bgp,.bgv{position:fixed;inset:0;z-index:-2;pointer-events:none}
+.bgp{background:
+  repeating-linear-gradient(0deg,rgba(0,0,0,.018) 0 1px,transparent 1px 3px),
+  radial-gradient(120% 80% at 50% 0%,#f1ecdd 0%,var(--paper) 55%,#ddd5bf 100%)}
+.bgv{opacity:var(--v);z-index:-1;background:
+  radial-gradient(60% 40% at 18% 22%,rgba(120,80,30,.16),transparent 70%),
+  radial-gradient(50% 50% at 85% 70%,rgba(90,60,20,.18),transparent 70%),
+  radial-gradient(140% 100% at 50% 50%,#dccaa1 0%,var(--vel) 50%,#b99f6c 100%)}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+
+/* ── 메뉴 ── */
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) calc(100% - var(--v)*100%),var(--vel));border-bottom:1px solid rgba(28,26,22,.35);backdrop-filter:blur(4px)}
+nav .wrap{display:flex;gap:18px;align-items:center;height:46px;overflow-x:auto;scrollbar-width:none;white-space:nowrap}
+nav b{font-family:"UnifrakturCook",serif;font-size:21px;letter-spacing:.02em;margin-right:8px}
+nav a,nav b{flex:none}
+nav a{text-decoration:none;font-size:13.5px;color:var(--ink2)}
+nav a:hover{color:var(--red)}
+
+/* ── 1면: 신문 ── */
+.front{padding-top:26px;padding-bottom:10px}
+.mast{text-align:center;border-bottom:3px double var(--rule);padding-bottom:10px}
+.mast .ears{display:flex;justify-content:space-between;font-size:12px;color:var(--ink2);border-bottom:1px solid var(--rule);padding-bottom:6px;margin-bottom:6px;gap:12px}
+.mast h1{margin:0;font:700 clamp(58px,11vw,124px)/1 "UnifrakturCook",serif;letter-spacing:.01em}
+.mast .mt{font-size:13px;letter-spacing:.35em;color:var(--ink2);margin-top:4px}
+.dateline{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12.5px;border-bottom:1px solid var(--rule);padding:5px 0;color:var(--ink2)}
+.headline{text-align:center;padding:26px 0 8px}
+.headline .kick{font-size:13px;letter-spacing:.2em;color:var(--red)}
+.headline h2{margin:6px 0 10px;font:900 clamp(30px,5.4vw,58px)/1.25 "Noto Serif KR",serif;letter-spacing:-.01em}
+.headline .sub{max-width:720px;margin:0 auto;font-size:16.5px;color:var(--ink2)}
+.tags{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:14px 0 4px}
+.tags span{font-size:12.5px;border:1px solid var(--ink2);padding:1px 9px;border-radius:2px}
+.fp{display:grid;grid-template-columns:1.15fr 1fr 1.15fr;gap:22px;border-top:1px solid var(--rule);padding-top:18px;margin-top:16px}
+.fp>*{border-right:1px solid rgba(28,26,22,.3);padding-right:22px}
+.fp>*:last-child{border-right:0;padding-right:0}
+.photo{position:relative;margin:0}
+.photo .im{position:relative;overflow:hidden;background:#cfc7b2}
+.photo img{width:100%;aspect-ratio:4/5;object-fit:cover;filter:grayscale(1) contrast(1.15) sepia(.18) brightness(1.02);transition:filter .6s}
+.photo .im::after{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(0,0,0,.22) 28%,transparent 32%) 0 0/4px 4px;mix-blend-mode:multiply;opacity:.55;transition:opacity .6s;pointer-events:none}
+.photo:hover img{filter:none}.photo:hover .im::after{opacity:0}
+.photo figcaption{font-size:12.5px;color:var(--ink2);line-height:1.6;margin-top:6px;border-top:1px solid rgba(28,26,22,.3);padding-top:4px}
+.photo.wide img{aspect-ratio:3/2}
+.col h3{font:900 21px/1.4 "Noto Serif KR",serif;margin:0 0 8px}
+.col p{margin:0 0 10px;font-size:14.5px;text-align:justify}
+.col p.first::first-letter{font-size:2.4em;float:left;line-height:1;margin:4px 6px 0 0;font-weight:900}
+.col .byline{font-size:12px;color:var(--ink2);letter-spacing:.1em;margin-bottom:10px}
+.hint{font-size:12px;color:var(--ink2);text-align:center;margin:14px 0 0}
+
+/* ── 인물 탐방: 페어 시트 ── */
+section{padding:56px 0}
+.sh{display:flex;align-items:baseline;gap:14px;border-bottom:2px solid var(--rule);padding-bottom:6px;margin-bottom:24px}
+.sh .no{font:700 13px "Noto Serif KR",serif;letter-spacing:.2em;color:var(--red)}
+.sh h2{margin:0;font:900 28px/1.3 "Noto Serif KR",serif}
+.sh .lead{margin-left:auto;font-size:13.5px;color:var(--ink2);text-align:right}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--rule)}
+.subj{padding:22px;display:grid;grid-template-columns:150px 1fr;gap:18px;align-content:start}
+.subj+.subj{border-left:1px solid var(--rule)}
+.subj .sd{background:var(--paper2);border:1px solid rgba(28,26,22,.25);display:flex;align-items:flex-end;justify-content:center;padding:8px;height:220px;position:relative}
+.subj .sd img{max-height:100%;width:auto;object-fit:contain}
+.subj .lab{font-size:11.5px;letter-spacing:.3em;color:var(--red)}
+.subj h3{margin:2px 0 0;font:900 30px/1.2 "Noto Serif KR",serif}
+.subj h3 small{display:block;font:italic 400 17px "IM Fell English",serif;color:var(--ink2);margin-top:2px}
+.subj .epi{font-size:14px;color:var(--ink2);margin-top:6px}
+.subj dl{grid-column:1/-1;margin:0;display:grid;grid-template-columns:92px 1fr;border-top:1px solid rgba(28,26,22,.35)}
+.subj dt,.subj dd{margin:0;padding:7px 0;border-bottom:1px dotted rgba(28,26,22,.35);font-size:14px}
+.subj dt{color:var(--ink2);font-size:12.5px;letter-spacing:.05em;padding-top:9px}
+.say{grid-column:1/-1;margin:4px 0 0;padding:12px 16px;border-left:3px solid var(--red);background:rgba(255,255,255,.28);font-size:15.5px;line-height:1.7}
+.say small{display:block;font-size:12px;color:var(--ink2);margin-bottom:2px}
+.toward{grid-column:1/-1;font-size:14px;color:var(--ink2);margin:0}
+.toward b{color:var(--ink);font-weight:600}
+.sheet{margin-top:22px}
+.sheet img{aspect-ratio:auto;object-fit:contain}
+
+/* ── 젖는 종이 ── */
+.soak{position:relative;padding:90px 0 70px;text-align:center;overflow:hidden}
+.soak p{margin:0 auto;max-width:560px;font:400 15px/2 "Gowun Batang",serif;color:var(--brown2)}
+.soak .yr{font:italic 400 22px "IM Fell English",serif;color:var(--brown);letter-spacing:.08em;display:flex;align-items:center;justify-content:center;gap:16px;margin-bottom:16px}
+.soak .yr i{display:block;width:80px;height:1px;background:currentColor;opacity:.6}
+.wave{display:block;margin:28px auto 0;width:min(520px,90%);height:22px;color:var(--brown2);opacity:.7}
+
+/* ── 양피지 구역 ── */
+.ms{color:var(--brown);font-family:"Gowun Batang",serif}
+.ms .sh{border-bottom:0;padding-bottom:12px;background:linear-gradient(90deg,transparent,var(--brown2) 12%,var(--brown2) 88%,transparent) bottom/100% 1px no-repeat}
+.ms .sh h2{font:700 28px/1.3 "Gowun Batang",serif;color:var(--brown)}
+.ms .sh .no{font-family:"IM Fell English",serif;font-style:italic;letter-spacing:.1em;font-size:16px;color:var(--red)}
+.ms .sh .lead{color:var(--brown2)}
+.terms{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.term{background:rgba(250,240,215,.35);border:1px solid rgba(58,39,22,.35);outline:1px solid rgba(58,39,22,.18);outline-offset:3px;padding:16px 18px 14px}
+.term h4{margin:0 0 2px;font:700 18px/1.4 "Gowun Batang",serif;color:var(--brown)}
+.term h4::first-letter{color:var(--red);font-size:1.35em}
+.term .ln{font:italic 400 14px "IM Fell English",serif;color:var(--brown2);margin-bottom:8px}
+.term p{margin:0;font-size:14.5px;line-height:1.85}
+
+.tools{display:flex;gap:8px;margin:-10px 0 18px}
+.tools button{font:inherit;font-size:13px;background:none;border:1px solid var(--brown2);color:var(--brown);padding:3px 12px;cursor:pointer}
+.chap{border-top:1px solid rgba(58,39,22,.35)}
+.chap:last-of-type{border-bottom:1px solid rgba(58,39,22,.35)}
+.chap summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:64px 1fr auto;align-items:baseline;gap:12px;padding:16px 4px}
+.chap summary::-webkit-details-marker{display:none}
+.chap summary .rn{font:italic 400 26px "IM Fell English",serif;color:var(--red)}
+.chap summary span{font:700 20px/1.4 "Gowun Batang",serif}
+.chap summary em{font-style:normal;font-size:13px;color:var(--brown2)}
+.chap[open] summary em{color:var(--red)}
+.folio{max-width:720px;margin:0 auto;padding:6px 20px 34px}
+.folio .when{font:italic 400 15px "IM Fell English",serif;color:var(--brown2);text-align:center;margin:0 0 14px}
+.folio p{margin:0 0 1.05em;font-size:16.5px;line-height:2.05;text-align:justify}
+.folio p.init::first-letter{float:left;font:700 3.3em/1 "Gowun Batang",serif;color:var(--red);margin:6px 10px 0 0;padding:4px 8px;border:1px solid var(--gold);background:rgba(163,128,58,.12)}
+.folio blockquote{margin:1.4em 0;padding:4px 0 4px 20px;border-left:2px solid var(--gold);font-size:17px;line-height:2.1}
+.folio blockquote.vow{border:0;text-align:center;padding:16px 0;font-size:18px;color:var(--red);background:linear-gradient(90deg,transparent,rgba(163,128,58,.16),transparent)}
+.folio .note{font-size:13px;color:var(--brown2);border-top:1px dashed rgba(58,39,22,.35);padding-top:8px;margin-top:20px}
+.folio .orn{text-align:center;color:var(--gold);letter-spacing:.6em;margin:1.4em 0}
+
+/* ── 연표 ── */
+.tl{list-style:none;margin:0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:150px;top:6px;bottom:6px;width:1px;background:rgba(58,39,22,.45)}
+.tl li{display:grid;grid-template-columns:150px 1fr;gap:28px;padding:12px 0;position:relative}
+.tl li::before{content:"";position:absolute;left:146px;top:21px;width:9px;height:9px;border-radius:50%;background:var(--vel);border:1px solid var(--brown)}
+.tl li.key::before{background:var(--red);border-color:var(--red)}
+.tl .when{text-align:right;font:italic 400 15px "IM Fell English",serif;color:var(--brown2);padding-top:4px}
+.tl .when b{display:block;font:700 15px "Gowun Batang",serif;color:var(--brown);font-style:normal}
+.tl .what{font-size:15px;line-height:1.85}
+.tl .what h4{margin:0 0 2px;font:700 16.5px "Gowun Batang",serif}
+.tl .what p{margin:0}
+.tl .src{display:inline-block;font-size:11.5px;padding:0 7px;margin-left:6px;border:1px solid;border-radius:2px;vertical-align:2px;font-family:"Noto Serif KR",serif}
+.src.can{color:var(--ink);border-color:var(--ink)}
+.src.fan{color:var(--green);border-color:var(--green)}
+.tl li.new .what{font-family:"Noto Serif KR",serif}
+.tl li.new .what h4{font-family:"Noto Serif KR",serif;font-weight:900}
+
+/* ── 마도술 ── */
+.mirror{width:100%;border-collapse:collapse;font-size:14.5px;margin-bottom:34px}
+.mirror th,.mirror td{border-bottom:1px solid rgba(58,39,22,.3);padding:10px 12px;vertical-align:top;text-align:left}
+.mirror thead th{font:700 15px "Gowun Batang",serif;border-bottom:2px solid var(--brown);color:var(--brown)}
+.mirror thead th:first-child{width:110px}
+.mirror tbody th{font-weight:400;color:var(--brown2);font-size:13px}
+.mirror td.d{border-left:3px solid rgba(138,45,34,.6)}
+.mirror td.t{border-left:3px solid rgba(77,107,88,.7)}
+.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:18px}
+.rule{border:1px solid rgba(58,39,22,.4);padding:14px 16px;background:rgba(250,240,215,.3)}
+.rule h4{margin:0 0 6px;font:700 17px "Gowun Batang",serif;color:var(--red)}
+.rule p{margin:0;font-size:14px;line-height:1.8}
+.motto{text-align:center;font-size:17px;margin:8px 0 26px;color:var(--brown)}
+.motto b{color:var(--red)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.cc{border:1px solid rgba(58,39,22,.4);padding:16px 18px;background:rgba(250,240,215,.3);position:relative}
+.cc .ty{font-size:11.5px;letter-spacing:.2em;color:var(--brown2)}
+.cc h4{margin:2px 0 8px;font:700 19px/1.4 "Gowun Batang",serif}
+.cc p{margin:0 0 6px;font-size:14px;line-height:1.8}
+.cc ul{margin:0;padding-left:18px;font-size:14px;line-height:1.8}
+.cc.ult{grid-column:span 3;border-color:var(--red);background:rgba(138,45,34,.07)}
+.cc.ult h4{color:var(--red)}
+.cards.ins{margin-top:14px}
+.forms{margin-top:14px}
+.forms ol{margin:0;padding-left:0;list-style:none;display:grid;gap:6px}
+.forms li{display:grid;grid-template-columns:68px 1fr;font-size:14.5px;border-bottom:1px dotted rgba(58,39,22,.35);padding:6px 0}
+.forms li b{font:italic 400 15px "IM Fell English",serif;color:var(--red)}
+.small{font-size:13px;color:var(--brown2)}
+
+footer{padding:50px 0 70px;text-align:center;font:400 13px "Gowun Batang",serif;color:var(--brown2)}
+footer .end{font:italic 400 20px "IM Fell English",serif;color:var(--brown);margin-bottom:14px}
+footer button{font:inherit;font-size:12px;background:none;border:1px solid rgba(58,39,22,.4);color:var(--brown2);padding:3px 12px;cursor:pointer;margin-top:12px}
+#edForm{margin-top:10px;display:flex;gap:6px;justify-content:center}
+#edForm[hidden]{display:none}
+#edForm input{font:inherit;font-size:13px;padding:4px 8px;width:260px;border:1px solid var(--brown2);background:rgba(255,255,255,.5)}
+#edForm button{margin:0}
+
+/* 편집 도구 */
+#txBar{position:fixed;right:16px;bottom:16px;z-index:40;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;max-width:calc(100% - 32px)}
+#txBar[hidden],#txBar [hidden]{display:none!important}
+#txBar button{font:600 13px "Noto Serif KR",serif;padding:7px 14px;border:1px solid var(--brown);background:var(--paper);color:var(--brown);cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+#txSave{background:var(--red)!important;color:#fff!important;border-color:var(--red)!important}
+#fsBar{display:flex;align-items:center;gap:4px;background:var(--paper);border:1px solid var(--brown);padding:2px 6px;font-size:12.5px}
+#fsBar button{box-shadow:none;padding:2px 8px;font-size:12px}
+body.txedit [contenteditable]{outline:1px dashed rgba(138,45,34,.5);outline-offset:2px;cursor:text}
+body.txedit [contenteditable]:focus{outline:2px solid var(--red);background:rgba(255,255,255,.35)}
+.addli{display:none;font:inherit;font-size:12px;margin:6px 0;background:none;border:1px dashed var(--brown2);color:var(--brown2);padding:2px 10px;cursor:pointer}
+body.txedit .addli{display:inline-block}
+.slotctl{position:absolute;left:6px;bottom:6px;display:flex;gap:4px;z-index:3}
+.slotctl label,.slotctl button{font:600 11.5px "Noto Serif KR",serif;background:rgba(28,26,22,.8);color:#f3ecda;padding:3px 9px;cursor:pointer;border:0}
+.slotctl input{display:none}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:var(--paper);padding:8px 16px;font-size:13.5px;transition:.3s;z-index:50;pointer-events:none}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+#lb{position:fixed;inset:0;background:rgba(14,12,9,.9);display:none;align-items:center;justify-content:center;flex-direction:column;z-index:60;padding:20px;cursor:zoom-out}
+#lb.on{display:flex}
+#lb img{max-height:86vh;max-width:94vw;object-fit:contain}
+#lb p{color:#e8dfc8;font-size:13px;margin:10px 0 0}
+.zoom{cursor:zoom-in}
+
+@media (max-width:900px){
+  .fp{grid-template-columns:1fr}
+  .fp>*{border-right:0;padding-right:0;border-bottom:1px solid rgba(28,26,22,.3);padding-bottom:18px}
+  .fp>*:last-child{border-bottom:0}
+  .duo{grid-template-columns:1fr}
+  .subj+.subj{border-left:0;border-top:1px solid var(--rule)}
+  .rules,.cards{grid-template-columns:1fr}
+  .cc.ult{grid-column:auto}
+  .sh{flex-wrap:wrap}.sh .lead{margin-left:0;text-align:left;width:100%}
+  .tl::before{left:8px}.tl li{grid-template-columns:1fr;gap:2px;padding-left:28px}
+  .tl li::before{left:4px}.tl .when{text-align:left}
+  .mirror thead th:first-child{width:70px}
+  .mast .ears span:nth-child(2){display:none}
+}
+@media (max-width:560px){
+  .subj{grid-template-columns:1fr}
+  .subj .sd{height:240px}
+  .chap summary{grid-template-columns:44px 1fr}
+  .chap summary em{grid-column:2}
+  .folio{padding:4px 4px 28px}
+  .mirror{font-size:13.5px}.mirror th,.mirror td{padding:8px 6px}
+}
+</style>
+</head>
+<body>
+<div class="bgp"></div><div class="bgv"></div>
+
+<nav><div class="wrap">
+  <b>Dwell</b>
+  <a href="#front">1면</a><a href="#pair">인물 탐방</a><a href="#terms">용어</a><a href="#tale">페어 서사</a><a href="#tawel">타웰의 장</a><a href="#chron">연표</a><a href="#arcanum">마도술</a>
+</div></nav>
+
+<!-- ════════ 1935 · 신문 ════════ -->
+<header class="front wrap" id="front">
+  <div class="mast">
+    <div class="ears"><span>제 1935 호</span><span>바닷바람 · 흐린 뒤 갬</span><span>값 1페니</span></div>
+    <h1>The Dwell</h1>
+    <div class="mt">드 웰 신 보</div>
+  </div>
+  <div class="dateline"><span>1935년 5월 8일 수요일</span><span>웨일스 해안 특보</span><span>XII 소대 소식 별면</span></div>
+
+  <div class="headline">
+    <div class="kick">카멜롯이 무너진 다음 날</div>
+    <h2>같은 날 태어나,<br>같은 날 쓰러지기로 했다.</h2>
+    <p class="sub">드레이크(Drake)와 타웰(Tawel). 드웰(dwell), 머무르다.<br>타웰이라는 이름은 그가 붙여 주었다.</p>
+    <div class="tags"><span>#같은_배의_아이들</span><span>#같은_날_쓰러지리라</span><span>#1년에_하루</span></div>
+  </div>
+
+  <div class="fp">
+    <figure class="photo" data-slotbox>
+      <div class="im zoom" data-cap="드레이크 · 반역의 기사"><img data-slot="front-drake" src="img/drake-art.webp" alt="매를 데리고 바다를 보는 드레이크"></div>
+      <figcaption>해안 도로에서 포착된 금발의 청년. 매를 데리고 다닌다. 원탁에서 받은 이름을 스스로 태웠다고 전해진다.</figcaption>
+    </figure>
+    <div class="col">
+      <div class="byline">본지 해안 통신원</div>
+      <h3>사이드카의 맨발 여인, 끝내 땅을 밟지 않아</h3>
+      <p class="first">카멜롯이 무너진 다음 날 아침, 해안 도로에서 사이드카가 달린 오토바이 한 대가 목격되었다. 운전자는 금발의 젊은 남성, 옆자리에는 바닥까지 닿는 검은 머리의 여성이 맨발로 앉아 있었다.</p>
+      <p>목격자에 따르면 여성은 차가 멈춘 동안 한 번도 내리지 않았으며, 남성은 그녀를 땅에 내려놓지 않으려고 품에 안아 옮겼다. 물웅덩이가 있는 쪽으로만 걸었다는 증언도 있다.</p>
+      <p>두 사람의 관계를 묻는 본지의 질문에 남성은 짧게 답했다. "같은 배에 탔던 사이." 여성은 대답 대신 기자에게 되물었다. "그 상자는 뭐야." 사진기를 가리킨 것이었다.</p>
+      <p>XII 소대 측은 여성이 소대원이 아니라고 밝혔다. 명부에도 이름이 없다.</p>
+    </div>
+    <figure class="photo" data-slotbox>
+      <div class="im zoom" data-cap="타웰 · 고요한"><img data-slot="front-tawel" src="img/tawel-portrait.webp" alt="바닷물에 허리까지 잠긴 타웰"></div>
+      <figcaption>같은 날 새벽, 썰물 때의 해변. 여성은 물이 빠지는 쪽을 따라 물러서고 있었다.</figcaption>
+    </figure>
+  </div>
+  <p class="hint">사진에 마우스를 올리면 색이 돌아옵니다 · 아래로 내릴수록 종이가 젖어 듭니다</p>
+</header>
+
+<!-- ════════ 인물 탐방 ════════ -->
+<section id="pair"><div class="wrap">
+  <div class="sh"><span class="no">2면</span><h2>인물 탐방</h2><p class="lead">같은 날 태어난 두 사람에 대하여</p></div>
+  <div class="duo">
+    <article class="subj">
+      <div class="sd" data-slotbox><img class="zoom" data-cap="드레이크" data-slot="sd-drake" src="img/drake-sd.webp" alt="드레이크"></div>
+      <div>
+        <div class="lab">SUBJECT A</div>
+        <h3>드레이크<small>Drake</small></h3>
+        <p class="epi">「반역의 기사」 · 스스로 지은 이름</p>
+      </div>
+      <dl>
+        <dt>소속</dt><dd>XII 소대 · 크리오스 휘하<br>전 원탁의 기사</dd>
+        <dt>영감·매개체</dt><dd>야수 · 「왕국의 헛된 꿈」</dd>
+        <dt>본래 이름</dt><dd>모드레드 — 원탁에서 그가 불태웠다</dd>
+        <dt>태어난 날</dt><dd>알 수 없음. 원탁 의식이 열린 1935년 5월 1일을 두 번째 생일로 친다.</dd>
+        <dt>신장</dt><dd>172cm</dd>
+        <dt>외관</dt><dd>금발, 초록 눈. 총과 검을 함께 쓴다. 매 아다르 루흐 그윈과 다닌다.</dd>
+        <dt>곁의 것</dt><dd>오토바이. 그리고 언젠가부터 그 옆의 사이드카.</dd>
+      </dl>
+      <p class="say"><small>한마디</small>"쓰러질 날이 정해져 있다면, 그 왕 옆이 아니라 너 옆에서."</p>
+      <p class="toward"><b>타웰에게 —</b> 이름 붙이지 않은 것. 같은 배의 아이를 표류하게 두지 않겠다던 그날의 고집이, 어느새 다른 것이 되었다.</p>
+    </article>
+    <article class="subj">
+      <div class="sd" data-slotbox><img class="zoom" data-cap="타웰" data-slot="sd-tawel" src="img/tawel-sd.webp" alt="타웰"></div>
+      <div>
+        <div class="lab">SUBJECT B</div>
+        <h3>타웰<small>Tawel</small></h3>
+        <p class="epi">「고요한」 · 그가 붙여 준 이름</p>
+      </div>
+      <dl>
+        <dt>소속</dt><dd>XII 소대 · 비공식 동행<br>장부에 없는 사람</dd>
+        <dt>영감·매개체</dt><dd>천체 · 「언약」 · 마도술 「팅게드」</dd>
+        <dt>본래 이름</dt><dd>모르비드(Morfudd) — 그는 모른다</dd>
+        <dt>태어난 날</dt><dd>6세기의 5월 1일. 드레이크와 같은 날.</dd>
+        <dt>신장</dt><dd>163cm. 땅을 밟는 날에만 그와 9cm 차이로 선다.</dd>
+        <dt>외관</dt><dd>바닥까지 닿는 검은 머리, 한 번도 자르지 않았다. 탁한 초록 눈, 오른쪽 눈 밑 점. 맨발. 검은 드레스와 비치는 중세식 소매, 진주 한 줄 초커.</dd>
+        <dt>성격</dt><dd>거짓말을 못 한다. 대답할 수 없으면 침묵하거나 되묻는다. "약속할게"라는 말은 쓰지 않는다. 말투는 그에게서만 배웠다.</dd>
+      </dl>
+      <p class="say"><small>한마디</small>"그 배, 진짜였어. 넌 혼자가 아니었어."</p>
+      <p class="toward"><b>드레이크에게 —</b> 천 년을 기다린 건 아니다. 시간이 흐르지 않았을 뿐. 그가 오고 나서야 시간이 흐르기 시작했다.</p>
+    </article>
+  </div>
+  <figure class="photo wide sheet" data-slotbox>
+    <div class="im zoom" data-cap="타웰 의상 시트"><img data-slot="sheet" src="img/tawel-sheet.webp" alt="타웰 앞·옆·뒤 의상 시트"></div>
+    <figcaption>타웰 의상 참고 — 앞, 옆, 뒤. 망토도 단추도 허리띠도 없다. 걸을 일이 없는 사람의 옷.</figcaption>
+  </figure>
+</div></section>
+
+<!-- ════════ 젖는 종이 ════════ -->
+<div class="soak" id="soak">
+  <div class="yr"><i></i>1935 → 6세기<i></i></div>
+  <p>여기서부터 신문이 바닷물에 젖는다.<br>활자가 번지고, 그 아래로 천 년 전의 양피지가 비친다.<br>같은 바다에서 시작된 이야기를, 처음부터 다시 읽는다.</p>
+  <svg class="wave" viewBox="0 0 520 22" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M0 11 Q 16 1 32 11 T 64 11 T 96 11 T 128 11 T 160 11 T 192 11 T 224 11 T 256 11 T 288 11 T 320 11 T 352 11 T 384 11 T 416 11 T 448 11 T 480 11 T 512 11"/><path d="M0 17 Q 16 7 32 17 T 64 17 T 96 17 T 128 17 T 160 17 T 192 17 T 224 17 T 256 17 T 288 17 T 320 17 T 352 17 T 384 17 T 416 17 T 448 17 T 480 17 T 512 17" opacity=".5"/></svg>
+</div>
+
+<!-- ════════ 용어 ════════ -->
+<section class="ms" id="terms"><div class="wrap">
+  <div class="sh"><span class="no">Glossarium</span><h2>세계관 용어</h2><p class="lead">이 이야기를 읽기 전에 알아 둘 말들</p></div>
+  <div class="terms">
+    <div class="term"><h4>5월제의 아이들</h4><div class="ln">May Day children</div><p>왕을 죽일 아이가 5월 1일에 태어난다는 예언. 왕은 그날 태어난 사내아이들을 모아 배에 태워 바다로 보냈다. 그 배에 실린 여자아이는 하나뿐이었다. 오빠 대신 실린, 그 배에 있어서는 안 될 아이.</p></div>
+    <div class="term"><h4>저편의 섬</h4><div class="ln">the Otherworld isle</div><p>바다 너머, 시간이 느리게 흐르는 섬. 난파한 아기가 떠밀려 간 곳. 타웰은 그곳에서 자랐고, 그곳에서는 머리카락이 자라도 세월은 자라지 않았다.</p></div>
+    <div class="term"><h4>팅게드</h4><div class="ln">tynged — 운명</div><p>웨일스어로 '운명'. '맹세하다(tyngu)'에서 온 말이다. 말로 운명을 거는 술. 아일랜드의 게시(geis)와 닮았지만 한 가지가 다르다. 거는 쪽도 값을 치른다.</p></div>
+    <div class="term"><h4>값</h4><div class="ln">the price</div><p>거는 만큼 진다. 그리고 값은 치를 때가 되어야 알 수 있다. 무엇을 내놓았는지 아는 것은 언제나 다 내놓은 다음이다.</p></div>
+    <div class="term"><h4>땅의 금기</h4><div class="ln">no land shall have her</div><p>첫 팅게드의 값. "살려 주마. 그러나 너는 땅을 얻지 못하리라. 땅이 너를 받는 날, 바다가 너를 거두어 가리라." 그래서 타웰은 맨땅을 밟지 않는다.</p></div>
+    <div class="term"><h4>벨테인</h4><div class="ln">Calan Mai · 5월 1일</div><p>여름의 문이 열리는 날. 땅의 금기가 풀린다. 타웰의 생일이자 드레이크의 두 번째 생일, 그리고 맹세의 날.</p></div>
+    <div class="term"><h4>사윈</h4><div class="ln">Calan Gaeaf · 11월 1일</div><p>겨울의 문이 열리는 날. 처음에는 이날도 금기가 풀렸다. 맹세의 숨은 값으로 잃었다. 이제 땅을 밟는 날은 1년에 하루뿐이다.</p></div>
+    <div class="term"><h4>원탁 의식</h4><div class="ln">the Round Table rite</div><p>멀린의 의식. 기사들에게 운명 지어진 힘을 주고, 그 힘에 딸린 피할 수 없는 끝도 함께 준다. 모드레드의 이름에 딸린 끝은 캄란이었다.</p></div>
+    <div class="term"><h4>캄란</h4><div class="ln">Camlann</div><p>아서와 모드레드가 함께 쓰러졌다는 마지막 전투. 드레이크가 품은 검에는 그 끝이 아직 남아 있다. 그는 이따금 캄란의 꿈을 꾼다.</p></div>
+    <div class="term"><h4>땅에 닿지 않는 길</h4><div class="ln">the unlanded road</div><p>사이드카, 그의 팔, 배와 다리, 비에 젖은 길. 타웰이 이 세계를 움직이는 방식. 드레이크는 우산을 잘 챙기지 않는다. 비 오는 날이 더 멀리 갈 수 있는 날이라서.</p></div>
+    <div class="term"><h4>장부에 없는 사람</h4><div class="ln">unlisted</div><p>소속은 맹세이고, 타웰이 하는 맹세는 팅게드가 된다. 그래서 그녀는 XII 소대 명부에 이름이 없다. 크리오스는 알면서 모른 척한다.</p></div>
+    <div class="term"><h4>서서 하는 맹세</h4><div class="ln">a vow for a vow</div><p>무릎을 꿇지 않는다. 주먹을 가슴에 얹고, 눈높이를 맞춘다. 맹세에는 맹세로. 드레이크가 스스로 고른 맹세의 방식.</p></div>
+  </div>
+</div></section>
+
+<!-- ════════ 페어 서사 ════════ -->
+<section class="ms" id="tale"><div class="wrap">
+  <div class="sh"><span class="no">Liber I</span><h2>페어 서사</h2><p class="lead">같은 바다에서 같은 날까지</p></div>
+  <div class="tools"><button type="button" class="openAll">모두 펼치기</button><button type="button" class="closeAll">모두 접기</button></div>
+
+  <details class="chap"><summary><b class="rn">I</b><span>같은 바다</span><em>6세기 · 5월 1일</em></summary><div class="folio">
+    <p class="when">Anno ignoto, Calan Mai</p>
+    <p class="init">같은 날, 두 아이가 태어났다. 한 아이는 왕이 두려워하던 아이였고, 다른 한 아이는 아무도 두려워하지 않는 아이였다. 앞의 아이는 사내였고, 뒤의 아이는 계집이었다.</p>
+    <p>예언은 5월 1일에 태어난 사내아이를 찾았다. 왕의 사람들이 영지를 돌며 그날 태어난 아이들을 거두어 갔다. 어느 영주의 집에는 그날 쌍둥이가 태어났다. 대를 이을 아들과, 그렇지 않은 딸. 영주는 딸에게 아들의 배내옷을 입혀 내주었다.</p>
+    <p>그렇게 두 아이는 같은 배에 실렸다. 왕이 두려워한 아이와, 그 배에 있어서는 안 될 아이.</p>
+    <p>배는 부서졌다. 사내아이는 살아남아 훗날 모드레드라 불렸다. 계집아이도 살아남았다. 다만 그 아이를 살린 것은 바다였고, 바다는 공짜로 무엇을 내주는 법이 없었다.</p>
+    <p>두 아이는 서로를 알지 못했다. 같은 배의 차가운 바닥에 누워 같은 파도를 듣던 몇 시간이 전부였다.</p>
+    <p class="note">원전 메모 — 말로리의 『아서 왕의 죽음』에서 아서는 5월제에 태어난 아이들을 배에 실어 보내고, 배가 난파하지만 모드레드만 살아남는다.</p>
+  </div></details>
+
+  <details class="chap"><summary><b class="rn">II</b><span>원탁의 메아리</span><em>1935 · 5월 1일 ~ 5일</em></summary><div class="folio">
+    <p class="when">MCMXXXV, Calan Mai</p>
+    <p class="init">천 년이 넘게 흐른 뒤, 원탁이 다시 차려졌다. 멀린의 의식은 기사들에게 힘을 나누어 주었고, 그 힘에 딸린 끝도 함께 나누어 주었다. 모드레드의 자리에 앉은 청년에게 돌아간 끝은 캄란이었다.</p>
+    <p>그날 저편의 섬에서는 물이 조금 일렁였다. 바다 밑으로 이어진 무언가가 열렸고, 타웰은 그 너머를 보았다. 원탁, 기사들, 그리고 자기와 같은 날 태어난 냄새가 나는 사람 하나.</p>
+    <p>나흘 뒤 그녀는 그 사람의 목소리를 다시 들었다. 그는 시간을 거스르는 이방인에게 맹세하고 있었다. 무릎을 꿇지 않았다. 가슴에 주먹을 얹고, 상대와 눈높이를 맞추고서. 맹세를 받았으니 맹세로 갚겠다고.</p>
+    <blockquote>무릎을 꿇지 않는 맹세는 처음 보았다.<br>천 년 동안 들은 맹세는 모두 엎드린 자들의 것이었다.</blockquote>
+    <p>그녀는 그 맹세가 팅게드가 되지 않는다는 것을 알았다. 그는 아무 값도 치르지 않았다. 그런데도 그 말은 그녀가 아는 어떤 운명보다 단단해 보였다.</p>
+  </div></details>
+
+  <details class="chap"><summary><b class="rn">III</b><span>무너지는 성</span><em>1935 · 5월 6일</em></summary><div class="folio">
+    <p class="when">MCMXXXV, die sexto mensis Maii</p>
+    <p class="init">그날 저녁 그는 작은 배를 타고 혼자 바다를 건너는 꿈을 꾸었다. 노를 젓는 사람도, 같이 탄 사람도 없는 배였다.</p>
+    <p>그리고 원탁 앞에서, 그는 아버지라 부르던 왕의 환영과 마주했다. 왕은 그와 다른 모든 아이들을 표류하게 내버려 둔 사람이었다. 그는 받은 이름을 불태웠다. 모드레드. 그 이름이 타는 동안 카멜롯이 무너져 내렸다.</p>
+    <p>무너진 성 아래, 해변. 그가 오토바이를 세웠을 때 물속에 사람이 하나 서 있었다. 허리까지 잠긴 채, 젖은 검은 머리를 물 위에 펼치고서. 땅 쪽으로는 한 발짝도 나오지 않았다.</p>
+    <blockquote>"배에 있던 아이구나."<br>"……."<br>"이름은."<br>"없어."<br>"타웰."<br>"무슨 뜻이야."<br>"아무 뜻도 없어."</blockquote>
+    <p>거짓말이었다. 타웰은 웨일스 말을 알았다. '고요한'. 울지 않는 아이에게, 혹은 이제 그만 울어도 되는 아이에게 붙이는 말.</p>
+    <p>그녀는 그 거짓말을 지적하지 않았다. 대신 그가 내민 팔을 보았다. 그는 이유를 묻지 않았다. 땅을 밟을 수 없다는 말을 듣고, 그는 그녀를 들어 올렸다.</p>
+    <p>왕은 아이들을 표류하게 두었다. 그는 그러지 않기로 했다. 그게 전부였다. 적어도 그날은.</p>
+  </div></details>
+
+  <details class="chap"><summary><b class="rn">IV</b><span>땅에 닿지 않는 길</span><em>1935 · 5월 ~ 10월</em></summary><div class="folio">
+    <p class="when">MCMXXXV, aestas et autumnus</p>
+    <p class="init">다음 날 아침, 크리오스가 제안을 해 왔다. 오토바이, 엽총 보관함, 그리고 원하는 대로 부르라는 말. 드레이크는 XII 소대에 들어갔다. 며칠 뒤 그는 한 가지를 더 요구했다. 사이드카.</p>
+    <p>그 여름 두 사람은 많이 움직였다. 사이드카로, 배로, 다리를 건너서. 땅을 지나야 할 때는 그가 안아서 옮겼다. 비 오는 날이면 젖은 길 위를 그녀가 직접 걸었다. 물이 고인 곳은 땅이 아니었다.</p>
+    <p>타웰은 이 시대의 것들을 하나씩 물었다. 전등, 라디오, 신문, 오토바이의 엔진. 그는 짧게 대답했고, 그녀는 그 짧은 대답의 말투를 그대로 배웠다.</p>
+    <p>가을 무렵부터 그는 캄란의 꿈을 꾸기 시작했다. 안개 낀 평원, 왕과 마주 선 자신, 서로를 꿰뚫는 창과 검. 깨어나면 그는 아무 말도 하지 않았다. 그녀는 묻지 않았다. 거짓말을 못 하는 사람은 남의 침묵을 존중하는 법을 일찍 배운다.</p>
+    <p>장부에는 그녀의 이름이 없었다. 소대원으로 들어오라는 말에 그녀는 고개를 저었다. "들어가는 것도 맹세야." 그 말의 뜻을 드레이크는 나중에야 알았다.</p>
+  </div></details>
+
+  <details class="chap"><summary><b class="rn">V</b><span>그 배는 진짜였다</span><em>1935 · 11월 1일 · 사윈</em></summary><div class="folio">
+    <p class="when">MCMXXXV, Calan Gaeaf</p>
+    <p class="init">사윈 아침, 타웰은 사이드카에서 혼자 내렸다. 맨발이 젖지 않은 흙을 밟았다. 그는 손을 뻗었다가, 그녀가 서 있는 것을 보고 그대로 거두었다.</p>
+    <p>처음으로 그녀가 그와 나란히 걸었다. 그가 보폭을 줄였다. 그녀는 자꾸 발밑을 내려다보았다. 흙, 낙엽, 돌멩이. 천 년 만에 처음 디딘 것들.</p>
+    <p>해가 질 무렵, 그녀가 먼저 입을 열었다.</p>
+    <blockquote>"작은 배 꿈, 아직 꿔?"<br>"……어떻게 알아."<br>"그 배, 진짜였어."<br>"……."<br>"넌 혼자가 아니었어."</blockquote>
+    <p>그녀는 거짓말을 못 했다. 그래서 그는 그 말을 의심하지 않았다. 혼자 노를 젓던 꿈속의 배 바닥에, 그와 같은 날 태어난 아이가 하나 더 누워 있었다는 것을.</p>
+    <p>그날 밤 그는 처음으로 캄란 이야기를 꺼냈다. 그 검에 남은 끝. 피할 수 없다는 것. 쓰러질 날이 이미 정해져 있다는 것.</p>
+  </div></details>
+
+  <details class="chap"><summary><b class="rn">VI</b><span>맹세에는 맹세로</span><em>1936 · 5월 1일 · 벨테인</em></summary><div class="folio">
+    <p class="when">MCMXXXVI, Calan Mai</p>
+    <p class="init">벨테인, 두 사람의 생일. 그녀가 땅을 밟는 날이었고, 그날 그녀는 그와 9cm 차이로 섰다. 1년 중 그 눈높이가 허락되는 날은 이틀뿐이었다.</p>
+    <p>먼저 청한 것은 그였다. 기사로 산 동안 남이 시킨 맹세는 많았지만, 스스로 고른 맹세는 그것 하나였다.</p>
+    <p>"운명은 운명으로만 덮을 수 있다며." 그가 말했다. "검이 정해 둔 끝이 있어. 그 왕 옆에서 쓰러지는 끝. 그걸 다른 끝으로 덮어."</p>
+    <p>그녀는 값을 말했다. 거는 만큼 진다고. 그리고 아는 값이 하나 있다고 했다. 이 맹세를 걸면, 그녀의 시간이 흐르기 시작한다. 섬이 붙잡아 두었던 영원을 내려놓아야 한다. 모르는 값이 더 있을지도 모른다고도 했다. 값은 치를 때가 되어야 아니까.</p>
+    <p>그는 무릎을 꿇지 않았다. 주먹을 가슴에 얹고, 그녀와 눈높이를 맞추었다.</p>
+    <p>"쓰러질 날이 정해져 있다면, 그 왕 옆이 아니라 너 옆에서."</p>
+    <p>그녀는 대답 대신 팅게드를 걸었다.</p>
+    <blockquote class="vow">나는 그대에게 운명을 맹세하노니,<br>같은 날 태어난 우리는,<br>같은 날 쓰러지리라.</blockquote>
+    <p>그건 약속이 아니었다. 그녀는 약속이라는 말을 쓰지 않는다. 약속은 어길 수 있는 말이고, 그녀의 말은 어길 수가 없었다.</p>
+    <p class="note">이 맹세는 사랑의 고백이 아니다. 감정은 맹세 뒤에 온다. 같은 끝을 나눠 가진 두 사람이, 그 끝까지 걸어가는 동안 천천히 생겨나는 것.</p>
+  </div></details>
+
+  <details class="chap"><summary><b class="rn">VII</b><span>1년에 하루</span><em>1936 · 11월 1일 · 사윈</em></summary><div class="folio">
+    <p class="when">MCMXXXVI, Calan Gaeaf</p>
+    <p class="init">반년이 지난 사윈 아침, 타웰은 사이드카에서 내리려다 멈추었다. 발끝이 흙에 닿기 직전, 바다 냄새가 났다. 거두어 가겠다는 냄새.</p>
+    <p>그녀는 발을 거두었다. 그리고 알았다. 숨은 값이 무엇이었는지.</p>
+    <p>"사윈이 없어졌어."</p>
+    <p>이제 그녀가 땅을 밟는 날은 벨테인 하루뿐이었다. 같은 날 태어난 두 사람의 생일. 같은 날 쓰러지기로 한 두 사람이, 1년에 하루 나란히 서는 날.</p>
+    <p>드레이크는 아무 말 없이 그녀를 들어 올렸다. 처음 해변에서 그랬던 것처럼.</p>
+    <p>"……후회해?" 그가 물었다.</p>
+    <p>그녀는 거짓말을 못 했다. 그래서 오래 대답하지 않았다. 그가 걱정하기 시작할 만큼 오래. 그리고 마침내 고개를 저었다.</p>
+    <div class="orn">❦</div>
+    <p>그녀의 시간은 흐르고 있었다. 손톱이 자랐고, 겨울이 추웠다. 천 년 동안 한 번도 자라지 않던 것들이 그의 옆에서 자랐다.</p>
+  </div></details>
+</div></section>
+
+<!-- ════════ 타웰의 장 ════════ -->
+<section class="ms" id="tawel"><div class="wrap">
+  <div class="sh"><span class="no">Liber II</span><h2>타웰의 장</h2><p class="lead">모르비드였던 아이가 타웰이 되기까지</p></div>
+  <div class="tools"><button type="button" class="openAll">모두 펼치기</button><button type="button" class="closeAll">모두 접기</button></div>
+
+  <details class="chap"><summary><b class="rn">I</b><span>오빠의 배내옷</span><em>탄생</em></summary><div class="folio">
+    <p class="init">영주의 아내는 쌍둥이를 낳았다. 먼저 나온 것은 아들이었고, 그 아이는 모리엔이라 불렸다. 뒤에 나온 딸은 모르비드라 불렸다. 영지에서 오래 불리던 이름이었다.</p>
+    <p>사흘 뒤 왕의 사람들이 왔다. 5월 1일에 태어난 사내아이를 내놓으라고. 영주는 오래 고민하지 않았다. 대를 이을 아이는 하나였고, 내놓아도 되는 아이도 하나였다.</p>
+    <p>모르비드는 오빠의 배내옷에 싸여 문을 나섰다. 모리엔의 이름으로. 그날부터 그 아이는 남의 자리에 앉은 사람이었다.</p>
+    <p>그래서 타웰은 '아들'이라는 말을 싫어한다. 그 말 때문에 버려졌고, 그 말을 빌려 입고 버려졌다.</p>
+  </div></details>
+
+  <details class="chap"><summary><b class="rn">II</b><span>첫 번째 팅게드</span><em>난파</em></summary><div class="folio">
+    <p class="init">배가 기울었을 때 아이들 대부분은 울지도 못했다. 바닷물이 너무 차가웠다.</p>
+    <p>모르비드는 울었다. 살려 달라는 말을 아직 몰랐으므로, 그냥 온 힘을 다해 울었다. 그 울음은 말이 아니었지만 바다는 그것을 맹세로 들었다. 이 바다에서 처음 운 것이 그 울음이었고, 바다는 처음 들은 소리에 대답하는 버릇이 있었다.</p>
+    <blockquote>살려 주마.<br>그러나 너는 땅을 얻지 못하리라.<br>땅이 너를 받는 날, 바다가 너를 거두어 가리라.</blockquote>
+    <p>그녀가 건 첫 번째 팅게드였다. 그리고 처음 치른 값이었다. 그때는 무엇을 내놓는지도 몰랐다. 값은 언제나 치를 때가 되어야 알 수 있다.</p>
+  </div></details>
+
+  <details class="chap"><summary><b class="rn">III</b><span>저편의 섬</span><em>천 년</em></summary><div class="folio">
+    <p class="init">파도가 아기를 저편의 섬에 내려놓았다. 섬은 땅이 아니었다. 바다가 잠시 쉬어 가는 곳이었다. 그래서 그녀는 그곳에서 살 수 있었다.</p>
+    <p>섬에서는 시간이 느렸다. 아니, 거의 흐르지 않았다. 그녀는 자랐지만 늙지 않았고, 머리카락은 자랐지만 세월은 쌓이지 않았다. 그녀는 머리를 한 번도 자르지 않았다. 자를 이유가 없었다. 아무도 그녀를 보러 오지 않았으니까.</p>
+    <p>섬에서 그녀는 팅게드를 배웠다. 말로 운명을 거는 법. 그리고 그 법의 첫 번째 규칙을 몸으로 익혔다. 말은 곧 운명이 된다. 그래서 거짓말을 할 수 없다. 거짓은 걸리지 않은 채 떠도는 운명이고, 떠도는 운명은 언제나 누군가에게 내려앉는다.</p>
+    <p>그녀는 대신 침묵하는 법과 되묻는 법을 배웠다. 대답할 수 없는 것에는 대답하지 않는다. 그건 거짓말이 아니었다.</p>
+  </div></details>
+
+  <details class="chap"><summary><b class="rn">IV</b><span>물 너머의 원탁</span><em>1935 · 봄</em></summary><div class="folio">
+    <p class="init">천 년 넘게 고요하던 물이 어느 봄날 일렁였다. 바다 밑으로 길이 하나 열렸고, 그 너머로 원탁이 보였다.</p>
+    <p>원탁에 앉은 사람들 가운데 하나에게서 익숙한 것이 느껴졌다. 그녀는 그것을 처음엔 냄새라고 생각했다. 나중에 알았다. 그건 운명의 모양이었다. 같은 날 태어나 같은 배에 실린 사람에게만 있는 모양.</p>
+    <p>그 사람은 이름이 마음에 들지 않는 얼굴을 하고 있었다. 그녀는 그 얼굴을 알았다. 거울이 없던 섬에서도, 물에 비친 자기 얼굴이 그랬다.</p>
+  </div></details>
+
+  <details class="chap"><summary><b class="rn">V</b><span>아무 뜻도 없는 이름</span><em>1935 · 5월 6일</em></summary><div class="folio">
+    <p class="init">"타웰." 그가 말했다. "아무 뜻도 없어."</p>
+    <p>그녀는 그게 거짓말인 것을 알았다. 고요한. 처음 그를 보았을 때 그녀는 아무 말도 하지 않았다. 아마 그래서 붙인 이름이었을 것이다. 혹은 그가 원하던 것이 그것이었을 수도 있다. 고요함.</p>
+    <p>그녀는 자기 이름이 모르비드라는 것을 말하지 않았다. 거짓말은 아니었다. 그는 묻지 않았고, 그녀는 대답하지 않았을 뿐이다. 모르비드는 오빠의 배내옷과 함께 바다에 두고 온 이름이었다. 그가 모드레드를 원탁에 두고 온 것처럼.</p>
+    <p>그가 스스로 이름을 지었다는 걸 그녀는 나중에 알았다. 남이 지어 준 이름을 버린 사람이, 그녀에게는 이름을 지어 주었다. 그녀는 그 이름을 받았다.</p>
+  </div></details>
+
+  <details class="chap"><summary><b class="rn">VI</b><span>그의 말투</span><em>1935 · 여름</em></summary><div class="folio">
+    <p class="init">섬에서 그녀의 말은 옛말이었다. 길고, 둥글고, 높임과 낮춤이 촘촘한 말.</p>
+    <p>그 말은 이 시대에서 아무도 쓰지 않았다. 그래서 그녀는 새 말을 배워야 했고, 그녀에게 말을 걸어 주는 사람은 하나뿐이었다. 짧고, 건조하고, 끝을 올리지 않는 말. "타." "가자." "물어봐." "몰라."</p>
+    <p>석 달쯤 지나자 그녀는 그와 똑같이 말했다. 가끔 옛말이 섞였다. '그대'라든가, '하노라'라든가. 그럴 때면 그는 웃지 않으려고 고개를 돌렸다.</p>
+    <p>그녀가 싫어하는 말이 하나 더 생겼다. 가볍게 하는 기사의 맹세. 술자리에서, 노래 속에서, 아무 값도 치르지 않고 쉽게 내뱉는 충성. 그녀는 그런 말을 들으면 자리를 떴다. 그는 그 이유를 알았고, 그래서 그 앞에서는 한 번도 그런 말을 하지 않았다.</p>
+  </div></details>
+
+  <details class="chap"><summary><b class="rn">VII</b><span>흐르기 시작한 시간</span><em>1936 ~</em></summary><div class="folio">
+    <p class="init">맹세를 건 날 밤, 그녀는 처음으로 졸음을 느꼈다. 섬에서는 잠이 오지 않았다. 잠은 시간이 흐르는 사람에게 오는 것이었다.</p>
+    <p>그 뒤로 많은 것이 왔다. 배고픔, 추위, 손톱, 감기. 그는 그녀가 처음 재채기를 했을 때 오래 웃었다. 그녀는 그것이 무엇인지 몰라서 진지하게 물었다. "이거 값이야?"</p>
+    <p>값은 아니었다. 그냥 사는 것이었다.</p>
+    <p>그녀의 머리카락은 여전히 바닥까지 닿는다. 언젠가 자르게 될지도 모른다. 이제 자랄 테니까. 그때 가위를 드는 손이 누구의 것일지, 그녀는 굳이 말하지 않는다.</p>
+  </div></details>
+</div></section>
+
+<!-- ════════ 연표 ════════ -->
+<section class="ms" id="chron"><div class="wrap">
+  <div class="sh"><span class="no">Annales</span><h2>연표</h2><p class="lead"><span class="src can">원작</span> 리버스: 1999 14장 기준 · <span class="src fan">드림</span> 설정</p></div>
+  <ol class="tl">
+    <li class="key"><div class="when"><b>6세기</b>5월 1일</div><div class="what"><h4>같은 날, 같은 배<span class="src fan">드림</span></h4><p>쌍둥이 오빠 모리엔 대신 5월제의 배에 실린 모르비드. 같은 배에 모드레드가 있었다.</p></div></li>
+    <li><div class="when"><b>6세기</b>난파</div><div class="what"><h4>첫 번째 팅게드<span class="src fan">드림</span></h4><p>아기의 울음에 바다가 대답한다. 살려 주되, 땅을 얻지 못하리라.</p></div></li>
+    <li><div class="when"><b>6세기 ~</b>천 년</div><div class="what"><h4>저편의 섬<span class="src fan">드림</span></h4><p>시간이 흐르지 않는 섬에서 팅게드를 익힌다. 머리카락을 한 번도 자르지 않는다.</p></div></li>
+    <li class="new key"><div class="when"><b>1935.5.1</b>벨테인</div><div class="what"><h4>원탁 의식 · 드레이크의 두 번째 생일<span class="src fan">드림</span></h4><p>물 너머로 원탁을 본다. 같은 날 태어난 사람을 알아본다.</p></div></li>
+    <li class="new"><div class="when"><b>1935.5.5</b>16:17</div><div class="what"><h4>베르틴에게 한 맹세<span class="src can">원작</span></h4><p>무릎 꿇지 않고, 주먹을 가슴에, 눈높이를 맞춘 맹세. 타웰은 바다에서 그것을 듣는다.<span class="src fan">드림</span></p></div></li>
+    <li class="new"><div class="when"><b>1935.5.6</b>19:27</div><div class="what"><h4>작은 배의 꿈<span class="src can">원작</span></h4><p>혼자 작은 배로 바다를 건너는 꿈.</p></div></li>
+    <li class="new key"><div class="when"><b>1935.5.6</b>20:17</div><div class="what"><h4>이름을 태우다 · 카멜롯 붕괴<span class="src can">원작</span></h4><p>왕의 환영 앞에서 모드레드라는 이름을 불태운다. 그 뒤 해변에서 타웰을 만나 이름을 지어 주고, 들어 올린다.<span class="src fan">드림</span></p></div></li>
+    <li class="new"><div class="when"><b>1935.5.7</b>09:00</div><div class="what"><h4>크리오스의 제안<span class="src can">원작</span></h4><p>XII 소대 합류. 며칠 뒤 사이드카를 요청한다.<span class="src fan">드림</span></p></div></li>
+    <li class="new"><div class="when"><b>1935</b>여름 ~ 가을</div><div class="what"><h4>땅에 닿지 않는 길<span class="src fan">드림</span></h4><p>사이드카와 팔과 비 오는 길로 함께 다닌다. 가을부터 캄란의 꿈.</p></div></li>
+    <li class="new key"><div class="when"><b>1935.11.1</b>사윈</div><div class="what"><h4>처음 밟은 땅<span class="src fan">드림</span></h4><p>"그 배, 진짜였어. 넌 혼자가 아니었어."</p></div></li>
+    <li class="new key"><div class="when"><b>1936.5.1</b>벨테인</div><div class="what"><h4>맹세<span class="src fan">드림</span></h4><p>같은 날 태어난 우리는, 같은 날 쓰러지리라. 아는 값: 그녀의 시간이 흐르기 시작한다.</p></div></li>
+    <li class="new key"><div class="when"><b>1936.11.1</b>사윈</div><div class="what"><h4>숨은 값<span class="src fan">드림</span></h4><p>사윈을 잃는다. 땅을 밟는 날은 1년에 하루, 두 사람의 생일만 남는다.</p></div></li>
+  </ol>
+</div></section>
+
+<!-- ════════ 마도술 ════════ -->
+<section class="ms" id="arcanum"><div class="wrap">
+  <div class="sh"><span class="no">Ars</span><h2>마도술 비교</h2><p class="lead">불의 기사와 물의 언약</p></div>
+
+  <table class="mirror">
+    <thead><tr><th></th><th>드레이크</th><th>타웰</th></tr></thead>
+    <tbody>
+      <tr><th>영감</th><td class="d">야수</td><td class="t">천체</td></tr>
+      <tr><th>피해</th><td class="d">정신</td><td class="t">정신</td></tr>
+      <tr><th>역할</th><td class="d">서브 딜러 · 서포터</td><td class="t">딜러</td></tr>
+      <tr><th>매개체</th><td class="d">「왕국의 헛된 꿈」</td><td class="t">「언약」</td></tr>
+      <tr><th>핵심</th><td class="d">연소 · 여광</td><td class="t">금기 · 파멸 · 대가</td></tr>
+      <tr><th>주요 기술</th><td class="d">반역의 마음 · 반역의 길 · 독사의 불꽃 · 진실한 의지 · 가둘 수 없는 마음의 불꽃</td><td class="t">혀끝에 앉은 운명 · 아홉 번째 파도 · 두 갈래의 언약</td></tr>
+      <tr><th>불과 물</th><td class="d">가슴의 불꽃이 꺼지지 않는 한</td><td class="t">아홉 번째 파도가 닿는 곳까지</td></tr>
+      <tr><th>맹세</th><td class="d">서서 하는 맹세. 맹세에는 맹세로.</td><td class="t">말이 곧 운명. 거는 만큼 진다.</td></tr>
+      <tr><th>이름</th><td class="d">스스로 지은 이름. 버린 이름 모드레드.</td><td class="t">남이 지어 준 이름. 숨긴 이름 모르비드.</td></tr>
+      <tr><th>정해진 끝</th><td class="d">캄란 — 검이 품은 운명</td><td class="t">땅을 얻지 못하리라 — 바다가 건 운명</td></tr>
+      <tr><th>탈것</th><td class="d">오토바이</td><td class="t">그 옆의 사이드카</td></tr>
+    </tbody>
+  </table>
+
+  <p class="motto">타웰의 마도술 「팅게드」 — <b>거는 만큼 진다.</b> 값은 치를 때가 되어야 알 수 있다.</p>
+  <div class="rules">
+    <div class="rule"><h4>[금기]</h4><p>적에게 거는 운명. 대상이 공격하거나 술식을 쓰면 깨진다. 2턴 지속.</p></div>
+    <div class="rule"><h4>[파멸]</h4><p>금기가 깨지는 순간 터지는 추가 피해. 금기를 지키면 아무 일도 없고, 어기면 끝난다.</p></div>
+    <div class="rule"><h4>[대가]</h4><p>금기를 걸 때마다 타웰 자신에게 쌓인다. 1중첩마다 파멸 +6%, 최대 7중첩. 매 턴 중첩당 최대 체력 1%를 잃는다.</p></div>
+  </div>
+
+  <div class="cards">
+    <div class="cc"><div class="ty">주문 1</div><h4>혀끝에 앉은 운명</h4><p>단일 대상 정신 피해 200 / 300 / 500%. 대상에게 [금기]를 건다.</p><p class="small">자신에게 [대가] +1</p></div>
+    <div class="cc"><div class="ty">주문 2</div><h4>아홉 번째 파도</h4><p>모든 적 정신 피해 80 / 120 / 200%. 모든 적에게 [금기]를 건다. 3성은 이미 금기가 걸린 대상의 파멸을 1.5배로 쌓는다.</p><p class="small">자신에게 [대가] +2</p></div>
+    <div class="cc ult"><div class="ty">최종 술식</div><h4>두 갈래의 언약</h4><p>대상에게 서로 모순되는 [금기] 두 개를 동시에 건다. 어느 쪽을 지켜도 다른 쪽이 깨지므로 [파멸]이 두 번 터진다. 정신 피해 450%, 소모한 [대가] 1중첩마다 +15%. 사용 후 소모한 대가만큼 체력을 잃는다.</p></div>
+  </div>
+  <div class="cards ins">
+    <div class="cc"><div class="ty">통찰 I</div><h4>가라앉은 왕국의 종</h4><p>[금기]가 깨질 때마다 열정 +1.</p></div>
+    <div class="cc"><div class="ty">통찰 II</div><h4>땅을 얻지 못하리라</h4><p>전투 시작부터 지워지지 않는 [대가] 1중첩을 지닌다.</p></div>
+    <div class="cc"><div class="ty">통찰 III</div><h4>은빛 바퀴가 도는 밤</h4><p>4턴마다 거는 [금기]는 해제되지 않으며, 그 금기의 [파멸]은 반드시 치명타로 터진다.</p></div>
+  </div>
+  <div class="cc forms">
+    <div class="ty">형상</div>
+    <ol>
+      <li><b>Lv.1</b><span>[금기] 지속 3턴. 주문 1이 금기를 두 번 건다.</span></li>
+      <li><b>Lv.2</b><span>[대가] 최대 9중첩, 중첩당 체력 감소 0.5%로 완화.</span></li>
+      <li><b>Lv.3</b><span>[파멸] 피해 +30%. 대신 받는 정신 피해 +10%.</span></li>
+      <li><b>Lv.4</b><span>최종 술식의 [파멸] 3회. 사용 시 열정 +2.</span></li>
+      <li><b>Lv.5</b><span>「값을 치른 자」 — [대가]가 더 이상 체력을 깎지 않는다. 중첩마다 주는 피해 +5%, 받는 피해 −3%. 최종 술식 후 대가가 절반 남는다. [파멸]이 터지면 다른 적 하나에게 [금기]가 옮겨 붙는다.</span></li>
+    </ol>
+  </div>
+</div></section>
+
+<footer class="ms">
+  <div class="end">Hic manet. — 여기에 머무르다.</div>
+  <div>드웰 · Drake × Tawel · 리버스: 1999 드림</div>
+  <button type="button" id="edit">편집</button>
+  <form id="edForm" hidden><input id="edTok" type="password" placeholder="GitHub 토큰 (비우고 저장하면 연결 해제)" autocomplete="off"><button type="submit">연결</button></form>
+</footer>
+
+<div id="txBar" hidden>
+  <div id="fsBar" hidden>글자 <button type="button" id="fsDown">−</button><span id="fsVal">100%</span><button type="button" id="fsUp">+</button><button type="button" id="fsReset">원래</button></div>
+  <button type="button" id="txBtn">글 고치기</button>
+  <button type="button" id="txCancel" hidden>취소</button>
+  <button type="button" id="txSave" hidden>저장 (0)</button>
+</div>
+<div id="toast" role="status"></div>
+<div id="lb"><img alt=""><p></p></div>
+
+<script>
+{
+  // ── 신문지 → 양피지: 젖는 종이 구간을 지나며 바탕이 바뀐다 ──
+  const soak=document.getElementById('soak'),root=document.documentElement;
+  let tick=false;
+  const upd=()=>{tick=false;const r=soak.getBoundingClientRect();const p=Math.min(1,Math.max(0,(innerHeight*0.95-r.top)/(innerHeight*0.9+r.height*0.5)));root.style.setProperty('--v',p.toFixed(3))};
+  addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});
+  addEventListener('resize',upd);upd();
+
+  // ── 확대 보기 ──
+  const lb=document.getElementById('lb'),li=lb.querySelector('img'),lp=lb.querySelector('p');
+  lb.addEventListener('click',()=>lb.classList.remove('on'));
+  document.addEventListener('keydown',ev=>{if(ev.key==='Escape')lb.classList.remove('on')});
+  document.addEventListener('click',ev=>{if(ev.target.closest('.slotctl')||document.body.classList.contains('txedit'))return;const b=ev.target.closest('.zoom');if(!b)return;const im=b.tagName==='IMG'?b:b.querySelector('img');li.src=im.currentSrc||im.src;lp.textContent=b.dataset.cap||'';lb.classList.add('on')});
+
+  // ── 서사 펼치기 ──
+  document.querySelectorAll('section').forEach(s=>{const cs=[...s.querySelectorAll('.chap')];if(!cs.length)return;cs[0].open=true;
+    s.querySelector('.openAll').addEventListener('click',()=>cs.forEach(c=>c.open=true));
+    s.querySelector('.closeAll').addEventListener('click',()=>cs.forEach(c=>c.open=false))});
+
+  // ── 저장: GitHub 저장소(unpluggeddummy/Dwell)의 data.json 과 uploads/ 폴더 ──
+  // 토큰은 이 브라우저 localStorage 에만 둔다. 파나모스·세기말의 방랑자에서 연결한 토큰이 있으면 그대로 쓴다.
+  const OWNER='unpluggeddummy',REPO='Dwell',BR='main';
+  const say=t=>{const s=document.getElementById('toast');s.textContent=t;s.classList.add('on');clearTimeout(say.t);say.t=setTimeout(()=>s.classList.remove('on'),3500)};
+  const lsGet=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};
+  const token=()=>{for(const k of ['dwell.github','panamoth.github','r1999.github']){const a=lsGet(k);if(a&&a.token)return a.token}return ''};
+  let data={slots:{},text:{}},sha=null;const local={};
+  const api=(path,opt={})=>fetch('https://api.github.com/repos/'+OWNER+'/'+REPO+'/contents/'+path,{...opt,headers:{Authorization:'Bearer '+token(),Accept:'application/vnd.github+json',...(opt.headers||{})}});
+  const b64=buf=>{let s='';const u=new Uint8Array(buf);for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(s)};
+  const utf8b64=t=>b64(new TextEncoder().encode(t));
+  const srcOf=p=>local[p]||(/^uploads\/[\w.\-]+$/.test(p)?p:'');
+  async function loadData(){
+    if(token()){try{const r=await api('data.json?ref='+BR);if(r.ok){const j=await r.json();sha=j.sha;data=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(j.content.replace(/\n/g,'')),c=>c.charCodeAt(0))));return}}catch(e){}}
+    try{const r=await fetch('data.json',{cache:'no-cache'});if(r.ok)data=await r.json()}catch(e){}
+  }
+  async function saveData(msg){
+    const r=await api('data.json',{method:'PUT',body:JSON.stringify({message:msg,content:utf8b64(JSON.stringify(data,null,2)+'\n'),sha:sha||undefined,branch:BR})});
+    if(!r.ok)throw new Error(r.status);sha=(await r.json()).content.sha;
+  }
+  async function putFile(file){
+    const ext=(file.type.split('/')[1]||'png').replace('jpeg','jpg').replace(/[^a-z0-9]/g,'');
+    const path='uploads/'+Date.now()+'-'+Math.random().toString(36).slice(2,7)+'.'+ext;
+    const r=await api(path,{method:'PUT',body:JSON.stringify({message:'이미지 올림',content:b64(await file.arrayBuffer()),branch:BR})});
+    if(!r.ok)throw new Error(r.status);local[path]=URL.createObjectURL(file);return path;
+  }
+  const editing=()=>!!token();
+
+  // 사진 칸
+  const slotEls=[...document.querySelectorAll('img[data-slot]')];
+  slotEls.forEach(im=>{im.dataset.orig=im.getAttribute('src')});
+  function renderSlots(){slotEls.forEach(im=>{const p=data.slots&&data.slots[im.dataset.slot];const s=p&&srcOf(p);im.src=s||im.dataset.orig;const r=im.closest('[data-slotbox]')?.querySelector('.reset');if(r)r.hidden=!s})}
+  function addSlotControls(){
+    slotEls.forEach(im=>{
+      const box=im.closest('[data-slotbox]');if(!box||box.querySelector('.slotctl'))return;
+      if(getComputedStyle(box).position==='static')box.style.position='relative';
+      const ctl=document.createElement('div');ctl.className='slotctl';
+      const lab=document.createElement('label');const tx=document.createTextNode('사진 바꾸기');lab.append(tx);
+      const inp=document.createElement('input');inp.type='file';inp.accept='image/*';lab.append(inp);
+      const rs=document.createElement('button');rs.type='button';rs.className='reset';rs.textContent='원래대로';rs.hidden=true;
+      inp.addEventListener('change',async()=>{const f=inp.files[0];inp.value='';if(!f||!f.type.startsWith('image/'))return;tx.textContent='올리는 중…';
+        try{const p=await putFile(f);data.slots=data.slots||{};data.slots[im.dataset.slot]=p;await saveData('사진 바꿈: '+im.dataset.slot);renderSlots();say('바꿨어요. 다른 사람에게 보이기까지 1~2분 걸려요.')}catch(e){say('사진을 바꾸지 못했어요. 토큰 권한을 확인해 주세요.')}
+        tx.textContent='사진 바꾸기'});
+      rs.addEventListener('click',async()=>{delete data.slots[im.dataset.slot];try{await saveData('사진 되돌림: '+im.dataset.slot);renderSlots()}catch(e){say('되돌리지 못했어요.')}});
+      ctl.append(lab,rs);box.append(ctl);
+    });
+  }
+
+  // 편집 연결
+  const ed=document.getElementById('edit'),edForm=document.getElementById('edForm'),edTok=document.getElementById('edTok');
+  ed.addEventListener('click',()=>{edForm.hidden=!edForm.hidden;if(!edForm.hidden)edTok.focus()});
+  edForm.addEventListener('submit',ev=>{ev.preventDefault();const t=edTok.value.trim();try{t?localStorage.setItem('dwell.github',JSON.stringify({token:t})):localStorage.removeItem('dwell.github')}catch(e){}edTok.value='';edForm.hidden=true;location.reload()});
+
+  // ── 글 고치기: 원래 글을 기준으로 바꾼 글을 data.json 의 text 에 저장 ──
+  const TX='.ears span,.mast .mt,.dateline span,.headline .kick,.headline h2,.headline .sub,.tags span,.col h3,.col p,.col .byline,.photo figcaption,.subj .lab,.subj h3,.subj .epi,.subj dt,.subj dd,.say,.toward,.soak p,.term h4,.term .ln,.term p,.chap summary span,.chap summary em,.folio p,.folio blockquote,.tl .when,.tl .what h4,.tl .what p,.mirror td,.mirror th,.motto,.rule h4,.rule p,.cc h4,.cc p,.cc .ty,.forms li span,.end';
+  const txEls=[...document.querySelectorAll(TX)].filter(el=>!el.closest('.slotctl,#txBar,#edForm,nav'));
+  const hash=s=>{let h=5381;for(let i=0;i<s.length;i++)h=(h*33^s.charCodeAt(i))>>>0;return 't'+h.toString(36)};
+  const seen={};
+  txEls.forEach(el=>{let k=hash(el.innerHTML.trim());seen[k]=(seen[k]||0)+1;if(seen[k]>1)k+='_'+seen[k];el.dataset.k=k;el.dataset.o=el.innerHTML;el.dataset.fs=parseFloat(getComputedStyle(el).fontSize)||16});
+  const clean=html=>{const d=document.createElement('div');d.innerHTML=html;
+    const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===1){walk(c);const t=c.tagName;if(t==='BR'||t==='SMALL'||t==='STRONG'||t==='EM'||t==='B'||t==='I'){[...c.attributes].forEach(a=>c.removeAttribute(a.name))}else if(t==='SPAN'&&c.classList.contains('src')){[...c.attributes].forEach(a=>{if(a.name!=='class')c.removeAttribute(a.name)})}else if(t==='DIV'||t==='P'){c.replaceWith(...c.childNodes,document.createElement('br'))}else c.replaceWith(...c.childNodes)}else if(c.nodeType!==3)c.remove()})};
+    walk(d);return d.innerHTML.replace(/(<br>)+$/,'').trim()};
+  function renderTexts(){const t=data.text||{},z=data.size||{};txEls.forEach(el=>{const v=t[el.dataset.k];el.innerHTML=v!=null?clean(v):el.dataset.o;const s=z[el.dataset.k];el.style.fontSize=s?(el.dataset.fs*s).toFixed(1)+'px':''})}
+  const txBar=document.getElementById('txBar'),txBtn=document.getElementById('txBtn'),txSave=document.getElementById('txSave'),txCancel=document.getElementById('txCancel'),fsBar=document.getElementById('fsBar'),fsVal=document.getElementById('fsVal');
+  const dirty=new Map(),dSize=new Map();let cur=null;
+  const nDirty=()=>dirty.size+dSize.size;const cnt=()=>{txSave.textContent='저장 ('+nDirty()+')'};
+  const setMode=on=>{document.body.classList.toggle('txedit',on);txEls.forEach(el=>{if(on)el.setAttribute('contenteditable','true');else el.removeAttribute('contenteditable')});txBtn.hidden=on;txSave.hidden=!on;txCancel.hidden=!on;fsBar.hidden=!on;cnt()};
+  const multi='.col p,.folio p,.folio blockquote,.term p,.tl .what p,.subj dd,.toward,.say,.soak p,.rule p,.cc p,.forms li span,.headline .sub';
+  txEls.forEach(el=>{el.addEventListener('focus',()=>{cur=el;showFs()});el.addEventListener('input',()=>{dirty.set(el.dataset.k,el);cnt()});
+    el.addEventListener('click',ev=>{if(document.body.classList.contains('txedit')&&el.closest('summary'))ev.preventDefault()});
+    el.addEventListener('keydown',ev=>{if(el.closest('summary')&&ev.key===' ')ev.stopPropagation();if(ev.key==='Enter'&&!ev.shiftKey&&!el.matches(multi)){ev.preventDefault();el.blur()}})});
+  txBtn.addEventListener('click',()=>{document.querySelectorAll('.chap').forEach(c=>c.open=true);setMode(true)});
+  const curScale=()=>{if(!cur)return 1;const k=cur.dataset.k;return dSize.has(k)?dSize.get(k):((data.size||{})[k]||1)};
+  function showFs(){fsVal.textContent=Math.round(curScale()*100)+'%'}
+  function setScale(s){if(!cur)return;s=Math.min(2.5,Math.max(.6,Math.round(s*100)/100));dSize.set(cur.dataset.k,s);cur.style.fontSize=s===1?'':(cur.dataset.fs*s).toFixed(1)+'px';showFs();cnt();cur.focus()}
+  ['fsDown','fsUp','fsReset'].forEach(id=>document.getElementById(id).addEventListener('mousedown',ev=>ev.preventDefault()));
+  document.getElementById('fsDown').addEventListener('click',()=>setScale(curScale()-.1));
+  document.getElementById('fsUp').addEventListener('click',()=>setScale(curScale()+.1));
+  document.getElementById('fsReset').addEventListener('click',()=>setScale(1));
+  txCancel.addEventListener('click',()=>{dirty.clear();dSize.clear();renderTexts();setMode(false)});
+  txSave.addEventListener('click',async()=>{
+    if(!nDirty()){setMode(false);return}
+    data.text=data.text||{};data.size=data.size||{};
+    dirty.forEach((el,k)=>{const v=clean(el.innerHTML);if(v===clean(el.dataset.o))delete data.text[k];else data.text[k]=v});
+    dSize.forEach((s,k)=>{if(s===1)delete data.size[k];else data.size[k]=s});
+    txSave.textContent='저장 중…';
+    try{await saveData('글 수정');dirty.clear();dSize.clear();renderTexts();setMode(false);say('저장했어요. 다른 사람에게 보이기까지 1~2분 걸려요.')}
+    catch(e){cnt();say('저장하지 못했어요. 토큰 권한을 확인해 주세요.')}
+  });
+
+  async function start(){
+    await loadData();renderTexts();renderSlots();
+    if(editing()){addSlotControls();renderSlots();ed.textContent='편집 연결됨';txBar.hidden=false}
+  }
+  start();
+}
+</script>
+</body>
+</html>
