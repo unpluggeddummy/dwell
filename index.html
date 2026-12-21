@@ -13,338 +13,334 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Serif+KR:wght@400;600;900&family=IM+Fell+English:ital@0;1&family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Serif+KR:wght@400;600;900&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
 <style>
-/* VOICE: 두 시대의 겹침. 위는 1935년의 신문, 아래로 내려갈수록 천 년 전의 양피지로 젖어 든다.
-   COLOUR: 신문 #ebe5d4 + 먹 #1c1a16 / 양피지 #d8c59b + 갈색 잉크 #3a2716, 붉은 주서 #8a2d22, 금 #a3803a, 그녀의 눈빛 초록 #4d6b58.
-   TYPE: 신문 = Noto Serif KR, 필사본 = Gowun Batang, 라틴 문자 = IM Fell English.
-   LAYOUT: 마스트헤드·1면 → 인물 탐방(페어 시트) → 젖는 종이 → 용어 → 페어 서사 → 타웰의 장 → 연표 → 마도술 비교. */
-:root{
-  --paper:#ebe5d4;--paper2:#e2dbc6;--ink:#1c1a16;--ink2:#4a463d;--rule:#1c1a16;
-  --vel:#d8c59b;--vel2:#cdb684;--brown:#3a2716;--brown2:#6b4a2b;--red:#8a2d22;--gold:#a3803a;--green:#4d6b58;
-  --v:0;
-}
+/* VOICE: 불과 물. 같은 날 태어난 두 사람이 한 장의 검은 바탕을 반씩 나눠 쓴다.
+   IDEA: 가운데를 지나는 한 줄의 솔기 — 왼쪽은 그의 불씨, 오른쪽은 그녀의 바다.
+   COLOUR: 먹색 바탕 #0b0c0c, 불씨 #e0673e (드레이크), 바다 #86bba7 (타웰), 금선 #b8954e.
+   TYPE: 제목 Noto Serif KR, 본문 Gowun Batang, 라틴 문자 IM Fell English.
+   LAYOUT: 표지 → 페어 시트(셋으로 나란히) → 용어 → 페어 서사 → 타웰의 장 → 연표 → 마도술 비교(나란히). */
+:root{color-scheme:dark;--bg:#0b0c0c;--p1:#111313;--p2:#171a19;--line:#262a28;--ink:#e9e5db;--sub:#a59f92;--faint:#6f6a60;
+  --d:#e0673e;--ds:#f2a283;--t:#86bba7;--ts:#bfe0d3;--gold:#b8954e}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:56px}
-body{margin:0;color:var(--ink);font:400 16px/1.8 "Noto Serif KR",serif;word-break:keep-all;overflow-wrap:break-word;background:var(--paper)}
-/* 두 겹의 바탕: 신문지 위로 양피지가 스크롤에 따라 떠오른다 */
-.bgp,.bgv{position:fixed;inset:0;z-index:-2;pointer-events:none}
-.bgp{background:
-  repeating-linear-gradient(0deg,rgba(0,0,0,.018) 0 1px,transparent 1px 3px),
-  radial-gradient(120% 80% at 50% 0%,#f1ecdd 0%,var(--paper) 55%,#ddd5bf 100%)}
-.bgv{opacity:var(--v);z-index:-1;background:
-  radial-gradient(60% 40% at 18% 22%,rgba(120,80,30,.16),transparent 70%),
-  radial-gradient(50% 50% at 85% 70%,rgba(90,60,20,.18),transparent 70%),
-  radial-gradient(140% 100% at 50% 50%,#dccaa1 0%,var(--vel) 50%,#b99f6c 100%)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.85 "Gowun Batang",serif;word-break:keep-all;overflow-wrap:break-word}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+  radial-gradient(55% 45% at 0% 8%,rgba(224,103,62,.13),transparent 70%),
+  radial-gradient(55% 50% at 100% 92%,rgba(134,187,167,.12),transparent 70%),
+  repeating-linear-gradient(90deg,rgba(255,255,255,.012) 0 1px,transparent 1px 4px)}
+body::after{content:"";position:fixed;top:0;bottom:0;left:50%;width:1px;z-index:-1;pointer-events:none;background:linear-gradient(transparent,rgba(224,103,62,.18) 25%,rgba(184,149,78,.22) 50%,rgba(134,187,167,.18) 75%,transparent)}
 a{color:inherit}
 img{max-width:100%;display:block}
-.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+b.st{font-weight:600;color:var(--gold)}
+.dd{color:var(--d)}.tt{color:var(--t)}
 
-/* ── 메뉴 ── */
-nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) calc(100% - var(--v)*100%),var(--vel));border-bottom:1px solid rgba(28,26,22,.35);backdrop-filter:blur(4px)}
-nav .wrap{display:flex;gap:18px;align-items:center;height:46px;overflow-x:auto;scrollbar-width:none;white-space:nowrap}
-nav b{font-family:"UnifrakturCook",serif;font-size:21px;letter-spacing:.02em;margin-right:8px}
+nav{position:sticky;top:0;z-index:20;background:rgba(11,12,12,.86);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:20px;align-items:center;height:48px;overflow-x:auto;scrollbar-width:none;white-space:nowrap}
 nav a,nav b{flex:none}
-nav a{text-decoration:none;font-size:13.5px;color:var(--ink2)}
-nav a:hover{color:var(--red)}
+nav b{font:italic 400 22px "IM Fell English",serif;margin-right:6px;background:linear-gradient(90deg,var(--ds),var(--ts));-webkit-background-clip:text;background-clip:text;color:transparent}
+nav a{text-decoration:none;font-size:13.5px;color:var(--sub)}
+nav a:hover{color:var(--ink)}
 
-/* ── 1면: 신문 ── */
-.front{padding-top:26px;padding-bottom:10px}
-.mast{text-align:center;border-bottom:3px double var(--rule);padding-bottom:10px}
-.mast .ears{display:flex;justify-content:space-between;font-size:12px;color:var(--ink2);border-bottom:1px solid var(--rule);padding-bottom:6px;margin-bottom:6px;gap:12px}
-.mast h1{margin:0;font:700 clamp(58px,11vw,124px)/1 "UnifrakturCook",serif;letter-spacing:.01em}
-.mast .mt{font-size:13px;letter-spacing:.35em;color:var(--ink2);margin-top:4px}
-.dateline{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12.5px;border-bottom:1px solid var(--rule);padding:5px 0;color:var(--ink2)}
-.headline{text-align:center;padding:26px 0 8px}
-.headline .kick{font-size:13px;letter-spacing:.2em;color:var(--red)}
-.headline h2{margin:6px 0 10px;font:900 clamp(30px,5.4vw,58px)/1.25 "Noto Serif KR",serif;letter-spacing:-.01em}
-.headline .sub{max-width:720px;margin:0 auto;font-size:16.5px;color:var(--ink2)}
-.tags{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:14px 0 4px}
-.tags span{font-size:12.5px;border:1px solid var(--ink2);padding:1px 9px;border-radius:2px}
-.fp{display:grid;grid-template-columns:1.15fr 1fr 1.15fr;gap:22px;border-top:1px solid var(--rule);padding-top:18px;margin-top:16px}
-.fp>*{border-right:1px solid rgba(28,26,22,.3);padding-right:22px}
-.fp>*:last-child{border-right:0;padding-right:0}
-.photo{position:relative;margin:0}
-.photo .im{position:relative;overflow:hidden;background:#cfc7b2}
-.photo img{width:100%;aspect-ratio:4/5;object-fit:cover;filter:grayscale(1) contrast(1.15) sepia(.18) brightness(1.02);transition:filter .6s}
-.photo .im::after{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(0,0,0,.22) 28%,transparent 32%) 0 0/4px 4px;mix-blend-mode:multiply;opacity:.55;transition:opacity .6s;pointer-events:none}
-.photo:hover img{filter:none}.photo:hover .im::after{opacity:0}
-.photo figcaption{font-size:12.5px;color:var(--ink2);line-height:1.6;margin-top:6px;border-top:1px solid rgba(28,26,22,.3);padding-top:4px}
-.photo.wide img{aspect-ratio:3/2}
-.col h3{font:900 21px/1.4 "Noto Serif KR",serif;margin:0 0 8px}
-.col p{margin:0 0 10px;font-size:14.5px;text-align:justify}
-.col p.first::first-letter{font-size:2.4em;float:left;line-height:1;margin:4px 6px 0 0;font-weight:900}
-.col .byline{font-size:12px;color:var(--ink2);letter-spacing:.1em;margin-bottom:10px}
-.hint{font-size:12px;color:var(--ink2);text-align:center;margin:14px 0 0}
+/* ── 표지 ── */
+.hero{padding:46px 0 30px}
+.hgrid{display:grid;grid-template-columns:1fr minmax(260px,.82fr) 1fr;gap:clamp(16px,2.4vw,34px);align-items:stretch}
+.port{margin:0;position:relative}
+.port .fr{position:relative;aspect-ratio:3/4;overflow:hidden;border:1px solid var(--line);background:var(--p2)}
+.port img{width:100%;height:100%;object-fit:cover;cursor:zoom-in}
+.port.d .fr{box-shadow:0 0 0 1px rgba(224,103,62,.25),0 30px 60px -30px rgba(224,103,62,.45)}
+.port.t .fr{box-shadow:0 0 0 1px rgba(134,187,167,.25),0 30px 60px -30px rgba(134,187,167,.4)}
+.port figcaption{display:flex;justify-content:space-between;align-items:baseline;margin-top:10px;font-size:13px;color:var(--sub)}
+.port figcaption strong{font:900 22px "Noto Serif KR",serif;color:var(--ink)}
+.port.d figcaption strong{color:var(--ds)}.port.t figcaption strong{color:var(--ts)}
+.port figcaption em{font:italic 400 15px "IM Fell English",serif}
+.mid{display:flex;flex-direction:column;justify-content:center;text-align:center;padding:10px 0}
+.mid .eb{font:italic 400 15px "IM Fell English",serif;color:var(--gold);letter-spacing:.08em;margin:0}
+.mid h1{margin:6px 0 2px;font:400 clamp(56px,7vw,92px)/1 "IM Fell English",serif;background:linear-gradient(90deg,var(--ds),var(--gold) 50%,var(--ts));-webkit-background-clip:text;background-clip:text;color:transparent}
+.mid .ko{font:600 15px "Noto Serif KR",serif;letter-spacing:.6em;color:var(--sub);margin:0 0 22px;padding-left:.6em}
+.mid .lead{font:900 clamp(21px,2.2vw,27px)/1.55 "Noto Serif KR",serif;margin:0 0 14px}
+.mid .sub{font-size:14.5px;color:var(--sub);margin:0 0 18px;line-height:1.8}
+.seam{width:1px;height:46px;margin:0 auto 18px;background:linear-gradient(var(--d),var(--t))}
+.tags{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.tags span{font-size:12px;border:1px solid var(--line);color:var(--sub);padding:1px 9px}
+.strip{list-style:none;margin:34px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.strip li{padding:14px 16px;border-left:1px solid var(--line)}
+.strip li:first-child{border-left:0}
+.strip span{display:block;font:italic 400 13px "IM Fell English",serif;color:var(--gold)}
+.strip b{display:block;font:700 16px "Noto Serif KR",serif;margin:2px 0}
+.strip em{font-style:normal;font-size:13px;color:var(--sub)}
 
-/* ── 인물 탐방: 페어 시트 ── */
-section{padding:56px 0}
-.sh{display:flex;align-items:baseline;gap:14px;border-bottom:2px solid var(--rule);padding-bottom:6px;margin-bottom:24px}
-.sh .no{font:700 13px "Noto Serif KR",serif;letter-spacing:.2em;color:var(--red)}
+/* ── 섹션 공통 ── */
+section{padding:70px 0 20px}
+.sh{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;padding-bottom:12px;margin-bottom:26px;background:linear-gradient(90deg,var(--d),var(--gold) 50%,var(--t)) bottom/100% 1px no-repeat}
+.sh .no{font:italic 400 17px "IM Fell English",serif;color:var(--gold)}
 .sh h2{margin:0;font:900 28px/1.3 "Noto Serif KR",serif}
-.sh .lead{margin-left:auto;font-size:13.5px;color:var(--ink2);text-align:right}
-.duo{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--rule)}
-.subj{padding:22px;display:grid;grid-template-columns:150px 1fr;gap:18px;align-content:start}
-.subj+.subj{border-left:1px solid var(--rule)}
-.subj .sd{background:var(--paper2);border:1px solid rgba(28,26,22,.25);display:flex;align-items:flex-end;justify-content:center;padding:8px;height:220px;position:relative}
-.subj .sd img{max-height:100%;width:auto;object-fit:contain}
-.subj .lab{font-size:11.5px;letter-spacing:.3em;color:var(--red)}
-.subj h3{margin:2px 0 0;font:900 30px/1.2 "Noto Serif KR",serif}
-.subj h3 small{display:block;font:italic 400 17px "IM Fell English",serif;color:var(--ink2);margin-top:2px}
-.subj .epi{font-size:14px;color:var(--ink2);margin-top:6px}
-.subj dl{grid-column:1/-1;margin:0;display:grid;grid-template-columns:92px 1fr;border-top:1px solid rgba(28,26,22,.35)}
-.subj dt,.subj dd{margin:0;padding:7px 0;border-bottom:1px dotted rgba(28,26,22,.35);font-size:14px}
-.subj dt{color:var(--ink2);font-size:12.5px;letter-spacing:.05em;padding-top:9px}
-.say{grid-column:1/-1;margin:4px 0 0;padding:12px 16px;border-left:3px solid var(--red);background:rgba(255,255,255,.28);font-size:15.5px;line-height:1.7}
-.say small{display:block;font-size:12px;color:var(--ink2);margin-bottom:2px}
-.toward{grid-column:1/-1;font-size:14px;color:var(--ink2);margin:0}
-.toward b{color:var(--ink);font-weight:600}
-.sheet{margin-top:22px}
-.sheet img{aspect-ratio:auto;object-fit:contain}
+.sh .lead{margin:0 0 0 auto;font-size:13.5px;color:var(--sub)}
 
-/* ── 젖는 종이 ── */
-.soak{position:relative;padding:90px 0 70px;text-align:center;overflow:hidden}
-.soak p{margin:0 auto;max-width:560px;font:400 15px/2 "Gowun Batang",serif;color:var(--brown2)}
-.soak .yr{font:italic 400 22px "IM Fell English",serif;color:var(--brown);letter-spacing:.08em;display:flex;align-items:center;justify-content:center;gap:16px;margin-bottom:16px}
-.soak .yr i{display:block;width:80px;height:1px;background:currentColor;opacity:.6}
-.wave{display:block;margin:28px auto 0;width:min(520px,90%);height:22px;color:var(--brown2);opacity:.7}
+/* ── 페어 시트: 셋으로 나란히 ── */
+.sheet{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,1fr);gap:0;border:1px solid var(--line);background:rgba(17,19,19,.7)}
+.col{padding:26px 24px}
+.col+.col{border-left:1px solid var(--line)}
+.col .lab{font:italic 400 14px "IM Fell English",serif;letter-spacing:.06em}
+.col.d .lab{color:var(--d)}.col.t .lab{color:var(--t)}
+.col h3{margin:2px 0 2px;font:900 28px/1.2 "Noto Serif KR",serif}
+.col h3 small{display:block;font:italic 400 16px "IM Fell English",serif;color:var(--sub);margin-top:3px}
+.col .epi{font-size:13.5px;color:var(--sub);margin:4px 0 14px}
+.sd{position:relative;height:250px;display:flex;align-items:flex-end;justify-content:center;background:radial-gradient(70% 60% at 50% 70%,var(--p2),transparent 75%);border:1px solid var(--line);margin-bottom:14px;padding:10px}
+.col.d .sd{background:radial-gradient(70% 60% at 50% 75%,rgba(224,103,62,.14),transparent 75%)}
+.col.t .sd{background:radial-gradient(70% 60% at 50% 75%,rgba(134,187,167,.14),transparent 75%)}
+.dual{display:grid;grid-template-columns:1.35fr 1fr;gap:6px;margin-bottom:14px;height:270px}
+.dual figure{margin:0;position:relative;overflow:hidden;border:1px solid var(--line);background:var(--p2)}
+.dual .pf img{width:100%;height:100%;object-fit:cover;cursor:zoom-in}
+.dual .sd{height:auto;margin:0;padding:8px}
+.sd img{max-height:100%;width:auto;object-fit:contain;cursor:zoom-in}
+.col dl{margin:0;display:grid;grid-template-columns:84px 1fr}
+.col dt,.col dd{margin:0;padding:8px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.7}
+.col dt{color:var(--faint);font-size:12.5px;padding-top:10px}
+.say{margin:16px 0 0;padding:12px 14px;font-size:15px;line-height:1.75;background:var(--p2)}
+.col.d .say{border-left:2px solid var(--d)}.col.t .say{border-left:2px solid var(--t)}
+.say small{display:block;font-size:11.5px;color:var(--faint);margin-bottom:2px;letter-spacing:.1em}
+.cen{text-align:center;display:flex;flex-direction:column;gap:18px}
+.cen .lab{color:var(--gold)}
+.cen h3{font-size:30px}
+.rel{font-size:15px;line-height:1.9;margin:0}
+.toward{text-align:left;font-size:14px;line-height:1.85;margin:0;padding:12px 14px;border:1px solid var(--line)}
+.toward b{display:block;font:600 12.5px "Noto Serif KR",serif;letter-spacing:.06em;margin-bottom:4px}
+.toward.d b{color:var(--ds)}.toward.t b{color:var(--ts)}
+.same{list-style:none;margin:0;padding:0;text-align:left;border-top:1px solid var(--line)}
+.same li{display:grid;grid-template-columns:1fr 64px 1fr;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.same li span:first-child{text-align:right;color:var(--ds)}
+.same li span:last-child{color:var(--ts)}
+.same li i{font-style:normal;text-align:center;font-size:11.5px;color:var(--faint);letter-spacing:.08em}
+.dlg{margin:0;font-size:15px;line-height:2;color:var(--sub)}
+.dlg .d{color:var(--ds)}.dlg .t{color:var(--ts)}
 
-/* ── 양피지 구역 ── */
-.ms{color:var(--brown);font-family:"Gowun Batang",serif}
-.ms .sh{border-bottom:0;padding-bottom:12px;background:linear-gradient(90deg,transparent,var(--brown2) 12%,var(--brown2) 88%,transparent) bottom/100% 1px no-repeat}
-.ms .sh h2{font:700 28px/1.3 "Gowun Batang",serif;color:var(--brown)}
-.ms .sh .no{font-family:"IM Fell English",serif;font-style:italic;letter-spacing:.1em;font-size:16px;color:var(--red)}
-.ms .sh .lead{color:var(--brown2)}
-.terms{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
-.term{background:rgba(250,240,215,.35);border:1px solid rgba(58,39,22,.35);outline:1px solid rgba(58,39,22,.18);outline-offset:3px;padding:16px 18px 14px}
-.term h4{margin:0 0 2px;font:700 18px/1.4 "Gowun Batang",serif;color:var(--brown)}
-.term h4::first-letter{color:var(--red);font-size:1.35em}
-.term .ln{font:italic 400 14px "IM Fell English",serif;color:var(--brown2);margin-bottom:8px}
-.term p{margin:0;font-size:14.5px;line-height:1.85}
+/* ── 용어 ── */
+.terms{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.term{background:var(--p1);border:1px solid var(--line);padding:16px 18px 14px;position:relative}
+.term::before{content:"";position:absolute;left:0;top:0;width:28px;height:2px;background:linear-gradient(90deg,var(--d),var(--t))}
+.term h4{margin:0;font:700 17px/1.4 "Noto Serif KR",serif}
+.term .ln{font:italic 400 14px "IM Fell English",serif;color:var(--gold);margin-bottom:8px}
+.term p{margin:0;font-size:14.5px;line-height:1.85;color:#d6d1c6}
 
-.tools{display:flex;gap:8px;margin:-10px 0 18px}
-.tools button{font:inherit;font-size:13px;background:none;border:1px solid var(--brown2);color:var(--brown);padding:3px 12px;cursor:pointer}
-.chap{border-top:1px solid rgba(58,39,22,.35)}
-.chap:last-of-type{border-bottom:1px solid rgba(58,39,22,.35)}
+/* ── 서사 ── */
+.tools{display:flex;gap:8px;margin:-8px 0 16px}
+.tools button{font:inherit;font-size:13px;background:none;border:1px solid var(--line);color:var(--sub);padding:3px 12px;cursor:pointer}
+.tools button:hover{color:var(--ink);border-color:var(--sub)}
+.chap{border-top:1px solid var(--line)}
+.chap:last-of-type{border-bottom:1px solid var(--line)}
 .chap summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:64px 1fr auto;align-items:baseline;gap:12px;padding:16px 4px}
 .chap summary::-webkit-details-marker{display:none}
-.chap summary .rn{font:italic 400 26px "IM Fell English",serif;color:var(--red)}
-.chap summary span{font:700 20px/1.4 "Gowun Batang",serif}
-.chap summary em{font-style:normal;font-size:13px;color:var(--brown2)}
-.chap[open] summary em{color:var(--red)}
-.folio{max-width:720px;margin:0 auto;padding:6px 20px 34px}
-.folio .when{font:italic 400 15px "IM Fell English",serif;color:var(--brown2);text-align:center;margin:0 0 14px}
-.folio p{margin:0 0 1.05em;font-size:16.5px;line-height:2.05;text-align:justify}
-.folio p.init::first-letter{float:left;font:700 3.3em/1 "Gowun Batang",serif;color:var(--red);margin:6px 10px 0 0;padding:4px 8px;border:1px solid var(--gold);background:rgba(163,128,58,.12)}
-.folio blockquote{margin:1.4em 0;padding:4px 0 4px 20px;border-left:2px solid var(--gold);font-size:17px;line-height:2.1}
-.folio blockquote.vow{border:0;text-align:center;padding:16px 0;font-size:18px;color:var(--red);background:linear-gradient(90deg,transparent,rgba(163,128,58,.16),transparent)}
-.folio .note{font-size:13px;color:var(--brown2);border-top:1px dashed rgba(58,39,22,.35);padding-top:8px;margin-top:20px}
+.chap summary .rn{font:italic 400 26px "IM Fell English",serif;color:var(--gold)}
+#tale .chap summary .rn{color:var(--d)}#tawel .chap summary .rn{color:var(--t)}
+.chap summary span{font:700 19px/1.4 "Noto Serif KR",serif}
+.chap summary em{font-style:normal;font-size:13px;color:var(--faint)}
+.chap[open] summary em{color:var(--gold)}
+.folio{max-width:720px;margin:0 auto;padding:6px 20px 36px}
+.folio .when{font:italic 400 15px "IM Fell English",serif;color:var(--faint);text-align:center;margin:0 0 14px}
+.folio p{margin:0 0 1.05em;font-size:16.5px;line-height:2.05;color:#ddd8cd}
+.folio p.init::first-letter{float:left;font:900 3.1em/1 "Noto Serif KR",serif;margin:8px 10px 0 0}
+#tale .folio p.init::first-letter{color:var(--d)}#tawel .folio p.init::first-letter{color:var(--t)}
+.folio blockquote{margin:1.4em 0;padding:4px 0 4px 20px;border-left:1px solid var(--gold);font-size:17px;line-height:2.1;color:var(--ink)}
+.folio blockquote.vow{border:0;text-align:center;padding:18px 0;font-size:18px;color:var(--gold);background:linear-gradient(90deg,transparent,rgba(184,149,78,.1),transparent)}
+.folio .note{font-size:13px;color:var(--faint);border-top:1px dashed var(--line);padding-top:8px;margin-top:20px}
 .folio .orn{text-align:center;color:var(--gold);letter-spacing:.6em;margin:1.4em 0}
 
 /* ── 연표 ── */
 .tl{list-style:none;margin:0;padding:0;position:relative}
-.tl::before{content:"";position:absolute;left:150px;top:6px;bottom:6px;width:1px;background:rgba(58,39,22,.45)}
+.tl::before{content:"";position:absolute;left:150px;top:6px;bottom:6px;width:1px;background:linear-gradient(var(--t),var(--gold),var(--d))}
 .tl li{display:grid;grid-template-columns:150px 1fr;gap:28px;padding:12px 0;position:relative}
-.tl li::before{content:"";position:absolute;left:146px;top:21px;width:9px;height:9px;border-radius:50%;background:var(--vel);border:1px solid var(--brown)}
-.tl li.key::before{background:var(--red);border-color:var(--red)}
-.tl .when{text-align:right;font:italic 400 15px "IM Fell English",serif;color:var(--brown2);padding-top:4px}
-.tl .when b{display:block;font:700 15px "Gowun Batang",serif;color:var(--brown);font-style:normal}
+.tl li::before{content:"";position:absolute;left:146px;top:21px;width:9px;height:9px;border-radius:50%;background:var(--bg);border:1px solid var(--sub)}
+.tl li.key::before{background:var(--gold);border-color:var(--gold)}
+.tl .when{text-align:right;font:italic 400 15px "IM Fell English",serif;color:var(--faint);padding-top:4px}
+.tl .when b{display:block;font:700 15px "Noto Serif KR",serif;color:var(--ink);font-style:normal}
 .tl .what{font-size:15px;line-height:1.85}
-.tl .what h4{margin:0 0 2px;font:700 16.5px "Gowun Batang",serif}
-.tl .what p{margin:0}
-.tl .src{display:inline-block;font-size:11.5px;padding:0 7px;margin-left:6px;border:1px solid;border-radius:2px;vertical-align:2px;font-family:"Noto Serif KR",serif}
-.src.can{color:var(--ink);border-color:var(--ink)}
-.src.fan{color:var(--green);border-color:var(--green)}
-.tl li.new .what{font-family:"Noto Serif KR",serif}
-.tl li.new .what h4{font-family:"Noto Serif KR",serif;font-weight:900}
+.tl .what h4{margin:0 0 2px;font:700 16px "Noto Serif KR",serif}
+.tl .what p{margin:0;color:#d6d1c6}
+.tl .src{display:inline-block;font-size:11px;padding:0 7px;margin-left:6px;border:1px solid;vertical-align:2px;font-family:"Noto Serif KR",serif}
+.src.can{color:var(--sub);border-color:var(--faint)}
+.src.fan{color:var(--gold);border-color:rgba(184,149,78,.6)}
 
-/* ── 마도술 ── */
-.mirror{width:100%;border-collapse:collapse;font-size:14.5px;margin-bottom:34px}
-.mirror th,.mirror td{border-bottom:1px solid rgba(58,39,22,.3);padding:10px 12px;vertical-align:top;text-align:left}
-.mirror thead th{font:700 15px "Gowun Batang",serif;border-bottom:2px solid var(--brown);color:var(--brown)}
-.mirror thead th:first-child{width:110px}
-.mirror tbody th{font-weight:400;color:var(--brown2);font-size:13px}
-.mirror td.d{border-left:3px solid rgba(138,45,34,.6)}
-.mirror td.t{border-left:3px solid rgba(77,107,88,.7)}
-.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:18px}
-.rule{border:1px solid rgba(58,39,22,.4);padding:14px 16px;background:rgba(250,240,215,.3)}
-.rule h4{margin:0 0 6px;font:700 17px "Gowun Batang",serif;color:var(--red)}
-.rule p{margin:0;font-size:14px;line-height:1.8}
-.motto{text-align:center;font-size:17px;margin:8px 0 26px;color:var(--brown)}
-.motto b{color:var(--red)}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.cc{border:1px solid rgba(58,39,22,.4);padding:16px 18px;background:rgba(250,240,215,.3);position:relative}
-.cc .ty{font-size:11.5px;letter-spacing:.2em;color:var(--brown2)}
-.cc h4{margin:2px 0 8px;font:700 19px/1.4 "Gowun Batang",serif}
-.cc p{margin:0 0 6px;font-size:14px;line-height:1.8}
-.cc ul{margin:0;padding-left:18px;font-size:14px;line-height:1.8}
-.cc.ult{grid-column:span 3;border-color:var(--red);background:rgba(138,45,34,.07)}
-.cc.ult h4{color:var(--red)}
-.cards.ins{margin-top:14px}
-.forms{margin-top:14px}
-.forms ol{margin:0;padding-left:0;list-style:none;display:grid;gap:6px}
-.forms li{display:grid;grid-template-columns:68px 1fr;font-size:14.5px;border-bottom:1px dotted rgba(58,39,22,.35);padding:6px 0}
-.forms li b{font:italic 400 15px "IM Fell English",serif;color:var(--red)}
-.small{font-size:13px;color:var(--brown2)}
+/* ── 마도술: 나란히 ── */
+.vs{display:grid;grid-template-columns:96px 1fr 1fr;gap:14px;margin-bottom:10px;font-size:13px}
+.vs span{padding:8px 0;border-bottom:2px solid var(--line);font:600 14px "Noto Serif KR",serif}
+.vs span:nth-child(2){border-color:var(--d);color:var(--ds)}
+.vs span:nth-child(3){border-color:var(--t);color:var(--ts)}
+.quote2{display:grid;grid-template-columns:96px 1fr 1fr;gap:14px;margin:0 0 20px}
+.quote2 p{margin:0;font-size:14px;line-height:1.8;color:var(--sub);font-style:italic}
+.crow{display:grid;grid-template-columns:96px 1fr 1fr;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
+.crow .cl{margin:0;font:italic 400 16px "IM Fell English",serif;color:var(--gold);padding-top:4px}
+.cc{display:grid;grid-template-columns:118px 1fr;gap:14px;background:var(--p1);border:1px solid var(--line);padding:12px}
+.cc.d{border-top:2px solid var(--d)}.cc.t{border-top:2px solid var(--t)}
+.cimg{position:relative;aspect-ratio:2/3;background:var(--p2);overflow:hidden}
+.cimg img{width:100%;height:100%;object-fit:cover;cursor:zoom-in}
+.cc .ck{margin:0;font-size:11.5px;letter-spacing:.12em;color:var(--faint)}
+.cc h4{margin:2px 0 4px;font:700 17px/1.45 "Noto Serif KR",serif}
+.cc.d h4{color:var(--ds)}.cc.t h4{color:var(--ts)}
+.cc .fl{margin:0 0 6px;font-size:12.5px;color:var(--faint);font-style:italic}
+.cc ul{margin:0;padding-left:16px;font-size:13.5px;line-height:1.75}
+.cc li{margin-bottom:3px}
+.cn{grid-column:2/-1;margin:2px 0 0;font-size:14px;color:var(--sub);text-align:center}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.pn{background:var(--p1);border:1px solid var(--line);padding:16px 18px}
+.pn.d{border-left:2px solid var(--d)}.pn.t{border-left:2px solid var(--t)}
+.pn h3{margin:0 0 10px;font:700 16px "Noto Serif KR",serif;display:flex;justify-content:space-between;align-items:baseline}
+.pn h3 span{font:italic 400 13px "IM Fell English",serif;letter-spacing:.08em}
+.pn.d h3 span{color:var(--d)}.pn.t h3 span{color:var(--t)}
+.pn ul{margin:0;padding-left:16px;font-size:13.5px;line-height:1.8}
+.pn li{margin-bottom:6px}
+.pn li b:not(.st){color:var(--ink)}
+.small{font-size:12.5px;color:var(--faint);margin-top:14px}
 
-footer{padding:50px 0 70px;text-align:center;font:400 13px "Gowun Batang",serif;color:var(--brown2)}
-footer .end{font:italic 400 20px "IM Fell English",serif;color:var(--brown);margin-bottom:14px}
-footer button{font:inherit;font-size:12px;background:none;border:1px solid rgba(58,39,22,.4);color:var(--brown2);padding:3px 12px;cursor:pointer;margin-top:12px}
+footer{padding:60px 0 80px;text-align:center;font-size:13px;color:var(--faint)}
+footer .end{font:italic 400 22px "IM Fell English",serif;margin-bottom:10px;background:linear-gradient(90deg,var(--ds),var(--ts));-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block}
+footer button{font:inherit;font-size:12px;background:none;border:1px solid var(--line);color:var(--faint);padding:3px 12px;cursor:pointer;margin-top:12px}
 #edForm{margin-top:10px;display:flex;gap:6px;justify-content:center}
 #edForm[hidden]{display:none}
-#edForm input{font:inherit;font-size:13px;padding:4px 8px;width:260px;border:1px solid var(--brown2);background:rgba(255,255,255,.5)}
+#edForm input{font:inherit;font-size:13px;padding:4px 8px;width:260px;border:1px solid var(--line);background:var(--p2);color:var(--ink)}
 #edForm button{margin:0}
 
-/* 편집 도구 */
 #txBar{position:fixed;right:16px;bottom:16px;z-index:40;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;max-width:calc(100% - 32px)}
 #txBar[hidden],#txBar [hidden]{display:none!important}
-#txBar button{font:600 13px "Noto Serif KR",serif;padding:7px 14px;border:1px solid var(--brown);background:var(--paper);color:var(--brown);cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15)}
-#txSave{background:var(--red)!important;color:#fff!important;border-color:var(--red)!important}
-#fsBar{display:flex;align-items:center;gap:4px;background:var(--paper);border:1px solid var(--brown);padding:2px 6px;font-size:12.5px}
+#txBar button{font:600 13px "Noto Serif KR",serif;padding:7px 14px;border:1px solid var(--line);background:var(--p2);color:var(--ink);cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+#txSave{background:var(--gold)!important;color:#111!important;border-color:var(--gold)!important}
+#fsBar{display:flex;align-items:center;gap:4px;background:var(--p2);border:1px solid var(--line);padding:2px 6px;font-size:12.5px}
 #fsBar button{box-shadow:none;padding:2px 8px;font-size:12px}
-body.txedit [contenteditable]{outline:1px dashed rgba(138,45,34,.5);outline-offset:2px;cursor:text}
-body.txedit [contenteditable]:focus{outline:2px solid var(--red);background:rgba(255,255,255,.35)}
-.addli{display:none;font:inherit;font-size:12px;margin:6px 0;background:none;border:1px dashed var(--brown2);color:var(--brown2);padding:2px 10px;cursor:pointer}
-body.txedit .addli{display:inline-block}
-.slotctl{position:absolute;left:6px;bottom:6px;display:flex;gap:4px;z-index:3}
-.slotctl label,.slotctl button{font:600 11.5px "Noto Serif KR",serif;background:rgba(28,26,22,.8);color:#f3ecda;padding:3px 9px;cursor:pointer;border:0}
+body.txedit [contenteditable]{outline:1px dashed rgba(184,149,78,.5);outline-offset:2px;cursor:text}
+body.txedit [contenteditable]:focus{outline:2px solid var(--gold);background:rgba(255,255,255,.04)}
+.slotctl{position:absolute;left:6px;bottom:6px;display:flex;gap:4px;z-index:3;flex-wrap:wrap}
+.slotctl label,.slotctl button{font:600 11.5px "Noto Serif KR",serif;background:rgba(0,0,0,.78);color:#f3ecda;padding:3px 9px;cursor:pointer;border:0}
 .slotctl input{display:none}
-#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:var(--paper);padding:8px 16px;font-size:13.5px;transition:.3s;z-index:50;pointer-events:none}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:var(--bg);padding:8px 16px;font-size:13.5px;transition:.3s;z-index:50;pointer-events:none}
 #toast.on{opacity:1;transform:translate(-50%,0)}
-#lb{position:fixed;inset:0;background:rgba(14,12,9,.9);display:none;align-items:center;justify-content:center;flex-direction:column;z-index:60;padding:20px;cursor:zoom-out}
+#lb{position:fixed;inset:0;background:rgba(5,6,6,.92);display:none;align-items:center;justify-content:center;flex-direction:column;z-index:60;padding:20px;cursor:zoom-out}
 #lb.on{display:flex}
 #lb img{max-height:86vh;max-width:94vw;object-fit:contain}
-#lb p{color:#e8dfc8;font-size:13px;margin:10px 0 0}
-.zoom{cursor:zoom-in}
+#lb p{color:var(--sub);font-size:13px;margin:10px 0 0}
 
-@media (max-width:900px){
-  .fp{grid-template-columns:1fr}
-  .fp>*{border-right:0;padding-right:0;border-bottom:1px solid rgba(28,26,22,.3);padding-bottom:18px}
-  .fp>*:last-child{border-bottom:0}
-  .duo{grid-template-columns:1fr}
-  .subj+.subj{border-left:0;border-top:1px solid var(--rule)}
-  .rules,.cards{grid-template-columns:1fr}
-  .cc.ult{grid-column:auto}
-  .sh{flex-wrap:wrap}.sh .lead{margin-left:0;text-align:left;width:100%}
+@media (max-width:980px){
+  .hgrid{grid-template-columns:1fr 1fr}
+  .mid{grid-column:1/-1;order:-1}
+  .sheet{grid-template-columns:1fr 1fr}
+  .cen{grid-column:1/-1;order:3;border-left:0!important;border-top:1px solid var(--line)}
+  .col.t{border-left:1px solid var(--line)}
+  .strip{grid-template-columns:1fr 1fr}.strip li:nth-child(3){border-left:0}.strip li:nth-child(n+3){border-top:1px solid var(--line)}
+  .vs,.quote2,.crow{grid-template-columns:1fr 1fr}
+  .vs span:first-child,.quote2 span:first-child{display:none}
+  .crow .cl{grid-column:1/-1;padding:0}
+  .cn{grid-column:1/-1}
+  .cc{grid-template-columns:1fr}
+  .cimg{max-width:180px}
+}
+@media (max-width:620px){
+  .hgrid,.sheet{grid-template-columns:1fr}
+  .col.t{border-left:0;border-top:1px solid var(--line)}
+  .vs,.quote2,.crow,.two{grid-template-columns:1fr}
+  .vs{display:none}.quote2{display:none}
+  .cc{grid-template-columns:100px 1fr}
   .tl::before{left:8px}.tl li{grid-template-columns:1fr;gap:2px;padding-left:28px}
   .tl li::before{left:4px}.tl .when{text-align:left}
-  .mirror thead th:first-child{width:70px}
-  .mast .ears span:nth-child(2){display:none}
-}
-@media (max-width:560px){
-  .subj{grid-template-columns:1fr}
-  .subj .sd{height:240px}
-  .chap summary{grid-template-columns:44px 1fr}
-  .chap summary em{grid-column:2}
+  .chap summary{grid-template-columns:44px 1fr}.chap summary em{grid-column:2}
   .folio{padding:4px 4px 28px}
-  .mirror{font-size:13.5px}.mirror th,.mirror td{padding:8px 6px}
+  body::after{display:none}
+  .sh .lead{margin-left:0;width:100%}
 }
 </style>
 </head>
 <body>
-<div class="bgp"></div><div class="bgv"></div>
 
 <nav><div class="wrap">
   <b>Dwell</b>
-  <a href="#front">1면</a><a href="#pair">인물 탐방</a><a href="#terms">용어</a><a href="#tale">페어 서사</a><a href="#tawel">타웰의 장</a><a href="#chron">연표</a><a href="#arcanum">마도술</a>
+  <a href="#top">표지</a><a href="#pair">페어 시트</a><a href="#terms">용어</a><a href="#tale">페어 서사</a><a href="#tawel">타웰의 장</a><a href="#chron">연표</a><a href="#arcanum">마도술</a>
 </div></nav>
 
-<!-- ════════ 1935 · 신문 ════════ -->
-<header class="front wrap" id="front">
-  <div class="mast">
-    <div class="ears"><span>제 1935 호</span><span>바닷바람 · 흐린 뒤 갬</span><span>값 1페니</span></div>
-    <h1>The Dwell</h1>
-    <div class="mt">드 웰 신 보</div>
-  </div>
-  <div class="dateline"><span>1935년 5월 8일 수요일</span><span>웨일스 해안 특보</span><span>XII 소대 소식 별면</span></div>
-
-  <div class="headline">
-    <div class="kick">카멜롯이 무너진 다음 날</div>
-    <h2>같은 날 태어나,<br>같은 날 쓰러지기로 했다.</h2>
-    <p class="sub">드레이크(Drake)와 타웰(Tawel). 드웰(dwell), 머무르다.<br>타웰이라는 이름은 그가 붙여 주었다.</p>
-    <div class="tags"><span>#같은_배의_아이들</span><span>#같은_날_쓰러지리라</span><span>#1년에_하루</span></div>
-  </div>
-
-  <div class="fp">
-    <figure class="photo" data-slotbox>
-      <div class="im zoom" data-cap="드레이크 · 반역의 기사"><img data-slot="front-drake" src="img/drake-art.webp" alt="매를 데리고 바다를 보는 드레이크"></div>
-      <figcaption>해안 도로에서 포착된 금발의 청년. 매를 데리고 다닌다. 원탁에서 받은 이름을 스스로 태웠다고 전해진다.</figcaption>
+<header class="hero wrap" id="top">
+  <div class="hgrid">
+    <figure class="port d" data-slotbox>
+      <div class="fr"><img data-slot="hero-drake" data-cap="드레이크" src="img/drake-art.webp" alt="매를 데리고 바다를 보는 드레이크" style="object-position:40% 20%"></div>
+      <figcaption><strong>드레이크</strong><em>Drake</em></figcaption>
     </figure>
-    <div class="col">
-      <div class="byline">본지 해안 통신원</div>
-      <h3>사이드카의 맨발 여인, 끝내 땅을 밟지 않아</h3>
-      <p class="first">카멜롯이 무너진 다음 날 아침, 해안 도로에서 사이드카가 달린 오토바이 한 대가 목격되었다. 운전자는 금발의 젊은 남성, 옆자리에는 바닥까지 닿는 검은 머리의 여성이 맨발로 앉아 있었다.</p>
-      <p>목격자에 따르면 여성은 차가 멈춘 동안 한 번도 내리지 않았으며, 남성은 그녀를 땅에 내려놓지 않으려고 품에 안아 옮겼다. 물웅덩이가 있는 쪽으로만 걸었다는 증언도 있다.</p>
-      <p>두 사람의 관계를 묻는 본지의 질문에 남성은 짧게 답했다. "같은 배에 탔던 사이." 여성은 대답 대신 기자에게 되물었다. "그 상자는 뭐야." 사진기를 가리킨 것이었다.</p>
-      <p>XII 소대 측은 여성이 소대원이 아니라고 밝혔다. 명부에도 이름이 없다.</p>
+    <div class="mid">
+      <p class="eb">a fate for a fate</p>
+      <h1>Dwell</h1>
+      <p class="ko">드웰</p>
+      <div class="seam"></div>
+      <p class="lead">같은 날 태어나,<br>같은 날 쓰러지기로 했다.</p>
+      <p class="sub">드레이크(Drake)와 타웰(Tawel). 드웰(dwell), 머무르다.<br>타웰이라는 이름은 그가 붙여 주었다.</p>
+      <div class="tags"><span>#같은_배의_아이들</span><span>#같은_날_쓰러지리라</span><span>#1년에_하루</span></div>
     </div>
-    <figure class="photo" data-slotbox>
-      <div class="im zoom" data-cap="타웰 · 고요한"><img data-slot="front-tawel" src="img/tawel-portrait.webp" alt="바닷물에 허리까지 잠긴 타웰"></div>
-      <figcaption>같은 날 새벽, 썰물 때의 해변. 여성은 물이 빠지는 쪽을 따라 물러서고 있었다.</figcaption>
+    <figure class="port t" data-slotbox>
+      <div class="fr"><img data-slot="hero-tawel" data-cap="타웰" src="img/tawel-portrait.webp" alt="바닷물에 허리까지 잠긴 타웰" style="object-position:55% 20%"></div>
+      <figcaption><em>Tawel</em><strong>타웰</strong></figcaption>
     </figure>
   </div>
-  <p class="hint">사진에 마우스를 올리면 색이 돌아옵니다 · 아래로 내릴수록 종이가 젖어 듭니다</p>
+  <ol class="strip" aria-label="네 개의 날">
+    <li><span>6th c. · Calan Mai</span><b>같은 배</b><em>왕이 두려워한 아이와, 있어서는 안 될 아이</em></li>
+    <li><span>1935.5.6</span><b>아무 뜻도 없는 이름</b><em>그가 처음 한 거짓말</em></li>
+    <li><span>1935.11.1 · Calan Gaeaf</span><b>그 배는 진짜였다</b><em>천 년 만에 밟은 땅</em></li>
+    <li><span>1936.5.1 · Calan Mai</span><b>같은 날 쓰러지리라</b><em>맹세에는 맹세로</em></li>
+  </ol>
 </header>
 
-<!-- ════════ 인물 탐방 ════════ -->
 <section id="pair"><div class="wrap">
-  <div class="sh"><span class="no">2면</span><h2>인물 탐방</h2><p class="lead">같은 날 태어난 두 사람에 대하여</p></div>
-  <div class="duo">
-    <article class="subj">
-      <div class="sd" data-slotbox><img class="zoom" data-cap="드레이크" data-slot="sd-drake" src="img/drake-sd.webp" alt="드레이크"></div>
-      <div>
-        <div class="lab">SUBJECT A</div>
-        <h3>드레이크<small>Drake</small></h3>
-        <p class="epi">「반역의 기사」 · 스스로 지은 이름</p>
-      </div>
+  <div class="sh"><span class="no">Pair sheet</span><h2>페어 시트</h2><p class="lead">같은 날 태어난 두 사람</p></div>
+  <div class="sheet">
+    <article class="col d">
+      <p class="lab">Subject A · 불씨</p>
+      <h3>드레이크<small>Drake · 「반역의 기사」</small></h3>
+      <p class="epi">스스로 지은 이름</p>
+      <div class="dual"><figure class="pf" data-slotbox><img data-slot="pf-drake" data-cap="드레이크" src="img/drake-art.webp" alt="드레이크 프로필" style="object-position:40% 18%"></figure><figure class="sd" data-slotbox><img data-slot="sd-drake" data-cap="드레이크 SD" src="img/drake-sd.webp" alt="드레이크 SD"></figure></div>
       <dl>
         <dt>소속</dt><dd>XII 소대 · 크리오스 휘하<br>전 원탁의 기사</dd>
-        <dt>영감·매개체</dt><dd>야수 · 「왕국의 헛된 꿈」</dd>
-        <dt>본래 이름</dt><dd>모드레드 — 원탁에서 그가 불태웠다</dd>
+        <dt>영감</dt><dd>야수 · 매개체 「왕국의 헛된 꿈」</dd>
+        <dt>본래 이름</dt><dd>모드레드 · 원탁에서 그가 불태웠다</dd>
         <dt>태어난 날</dt><dd>알 수 없음. 원탁 의식이 열린 1935년 5월 1일을 두 번째 생일로 친다.</dd>
         <dt>신장</dt><dd>172cm</dd>
-        <dt>외관</dt><dd>금발, 초록 눈. 총과 검을 함께 쓴다. 매 아다르 루흐 그윈과 다닌다.</dd>
-        <dt>곁의 것</dt><dd>오토바이. 그리고 언젠가부터 그 옆의 사이드카.</dd>
+        <dt>외관</dt><dd>금발, 초록 눈. 총과 검을 함께 쓴다.</dd>
+        <dt>곁의 것</dt><dd>매 아다르 루흐 그윈. 오토바이, 그리고 언젠가부터 그 옆의 사이드카.</dd>
       </dl>
       <p class="say"><small>한마디</small>"쓰러질 날이 정해져 있다면, 그 왕 옆이 아니라 너 옆에서."</p>
-      <p class="toward"><b>타웰에게 —</b> 이름 붙이지 않은 것. 같은 배의 아이를 표류하게 두지 않겠다던 그날의 고집이, 어느새 다른 것이 되었다.</p>
     </article>
-    <article class="subj">
-      <div class="sd" data-slotbox><img class="zoom" data-cap="타웰" data-slot="sd-tawel" src="img/tawel-sd.webp" alt="타웰"></div>
+    <div class="col cen">
       <div>
-        <div class="lab">SUBJECT B</div>
-        <h3>타웰<small>Tawel</small></h3>
-        <p class="epi">「고요한」 · 그가 붙여 준 이름</p>
+        <p class="lab">Dwell · 머무르다</p>
+        <h3>같은 배의 아이들</h3>
       </div>
+      <p class="rel">연인이기 전에 운명의 쌍둥이.<br>같은 날 태어나 같은 배에 실렸고,<br>천 년 뒤 같은 바닷가에서 다시 만났다.<br>감정은 맹세 뒤에 온다.</p>
+      <ul class="same">
+        <li><span>모드레드</span><i>버린 이름</i><span>모르비드</span></li>
+        <li><span>스스로 지었다</span><i>지금 이름</i><span>그가 지어 주었다</span></li>
+        <li><span>캄란</span><i>정해진 끝</i><span>땅을 얻지 못하리라</span></li>
+        <li><span>서서 하는 맹세</span><i>맹세</i><span>거는 만큼 진다</span></li>
+        <li><span>오토바이</span><i>탈것</i><span>그 옆의 사이드카</span></li>
+      </ul>
+      <p class="toward d"><b>드레이크 → 타웰</b>이름 붙이지 않은 것. 같은 배의 아이를 표류하게 두지 않겠다던 그날의 고집이, 어느새 다른 것이 되었다.</p>
+      <p class="toward t"><b>타웰 → 드레이크</b>천 년을 기다린 건 아니다. 시간이 흐르지 않았을 뿐. 그가 오고 나서야 시간이 흐르기 시작했다.</p>
+      <p class="dlg"><span class="d">"이름은."</span><br><span class="t">"없어."</span><br><span class="d">"타웰."</span><br><span class="t">"무슨 뜻이야."</span><br><span class="d">"아무 뜻도 없어."</span></p>
+    </div>
+    <article class="col t">
+      <p class="lab">Subject B · 바다</p>
+      <h3>타웰<small>Tawel · 「고요한」</small></h3>
+      <p class="epi">그가 붙여 준 이름</p>
+      <div class="dual"><figure class="pf" data-slotbox><img data-slot="pf-tawel" data-cap="타웰" src="img/tawel-portrait.webp" alt="타웰 프로필" style="object-position:55% 18%"></figure><figure class="sd" data-slotbox><img data-slot="sd-tawel" data-cap="타웰 SD" src="img/tawel-sd.webp" alt="타웰 SD"></figure></div>
       <dl>
         <dt>소속</dt><dd>XII 소대 · 비공식 동행<br>장부에 없는 사람</dd>
-        <dt>영감·매개체</dt><dd>천체 · 「언약」 · 마도술 「팅게드」</dd>
-        <dt>본래 이름</dt><dd>모르비드(Morfudd) — 그는 모른다</dd>
+        <dt>영감</dt><dd>천체 · 매개체 「언약」<br>마도술 「팅게드」</dd>
+        <dt>본래 이름</dt><dd>모르비드(Morfudd) · 그는 모른다</dd>
         <dt>태어난 날</dt><dd>6세기의 5월 1일. 드레이크와 같은 날.</dd>
         <dt>신장</dt><dd>163cm. 땅을 밟는 날에만 그와 9cm 차이로 선다.</dd>
-        <dt>외관</dt><dd>바닥까지 닿는 검은 머리, 한 번도 자르지 않았다. 탁한 초록 눈, 오른쪽 눈 밑 점. 맨발. 검은 드레스와 비치는 중세식 소매, 진주 한 줄 초커.</dd>
+        <dt>외관</dt><dd>바닥까지 닿는 검은 머리, 한 번도 자르지 않았다. 탁한 초록 눈, 오른쪽 눈 밑 점. 맨발.</dd>
         <dt>성격</dt><dd>거짓말을 못 한다. 대답할 수 없으면 침묵하거나 되묻는다. "약속할게"라는 말은 쓰지 않는다. 말투는 그에게서만 배웠다.</dd>
       </dl>
       <p class="say"><small>한마디</small>"그 배, 진짜였어. 넌 혼자가 아니었어."</p>
-      <p class="toward"><b>드레이크에게 —</b> 천 년을 기다린 건 아니다. 시간이 흐르지 않았을 뿐. 그가 오고 나서야 시간이 흐르기 시작했다.</p>
     </article>
   </div>
-  <figure class="photo wide sheet" data-slotbox>
-    <div class="im zoom" data-cap="타웰 의상 시트"><img data-slot="sheet" src="img/tawel-sheet.webp" alt="타웰 앞·옆·뒤 의상 시트"></div>
-    <figcaption>타웰 의상 참고 — 앞, 옆, 뒤. 망토도 단추도 허리띠도 없다. 걸을 일이 없는 사람의 옷.</figcaption>
-  </figure>
 </div></section>
 
-<!-- ════════ 젖는 종이 ════════ -->
-<div class="soak" id="soak">
-  <div class="yr"><i></i>1935 → 6세기<i></i></div>
-  <p>여기서부터 신문이 바닷물에 젖는다.<br>활자가 번지고, 그 아래로 천 년 전의 양피지가 비친다.<br>같은 바다에서 시작된 이야기를, 처음부터 다시 읽는다.</p>
-  <svg class="wave" viewBox="0 0 520 22" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M0 11 Q 16 1 32 11 T 64 11 T 96 11 T 128 11 T 160 11 T 192 11 T 224 11 T 256 11 T 288 11 T 320 11 T 352 11 T 384 11 T 416 11 T 448 11 T 480 11 T 512 11"/><path d="M0 17 Q 16 7 32 17 T 64 17 T 96 17 T 128 17 T 160 17 T 192 17 T 224 17 T 256 17 T 288 17 T 320 17 T 352 17 T 384 17 T 416 17 T 448 17 T 480 17 T 512 17" opacity=".5"/></svg>
-</div>
-
 <!-- ════════ 용어 ════════ -->
-<section class="ms" id="terms"><div class="wrap">
-  <div class="sh"><span class="no">Glossarium</span><h2>세계관 용어</h2><p class="lead">이 이야기를 읽기 전에 알아 둘 말들</p></div>
+<section id="terms"><div class="wrap">
+  <div class="sh"><span class="no">Glossary</span><h2>세계관 용어</h2><p class="lead">이 이야기를 읽기 전에 알아 둘 말들</p></div>
   <div class="terms">
     <div class="term"><h4>5월제의 아이들</h4><div class="ln">May Day children</div><p>왕을 죽일 아이가 5월 1일에 태어난다는 예언. 왕은 그날 태어난 사내아이들을 모아 배에 태워 바다로 보냈다. 그 배에 실린 여자아이는 하나뿐이었다. 오빠 대신 실린, 그 배에 있어서는 안 될 아이.</p></div>
     <div class="term"><h4>저편의 섬</h4><div class="ln">the Otherworld isle</div><p>바다 너머, 시간이 느리게 흐르는 섬. 난파한 아기가 떠밀려 간 곳. 타웰은 그곳에서 자랐고, 그곳에서는 머리카락이 자라도 세월은 자라지 않았다.</p></div>
@@ -362,7 +358,7 @@ body.txedit .addli{display:inline-block}
 </div></section>
 
 <!-- ════════ 페어 서사 ════════ -->
-<section class="ms" id="tale"><div class="wrap">
+<section id="tale"><div class="wrap">
   <div class="sh"><span class="no">Liber I</span><h2>페어 서사</h2><p class="lead">같은 바다에서 같은 날까지</p></div>
   <div class="tools"><button type="button" class="openAll">모두 펼치기</button><button type="button" class="closeAll">모두 접기</button></div>
 
@@ -444,7 +440,7 @@ body.txedit .addli{display:inline-block}
 </div></section>
 
 <!-- ════════ 타웰의 장 ════════ -->
-<section class="ms" id="tawel"><div class="wrap">
+<section id="tawel"><div class="wrap">
   <div class="sh"><span class="no">Liber II</span><h2>타웰의 장</h2><p class="lead">모르비드였던 아이가 타웰이 되기까지</p></div>
   <div class="tools"><button type="button" class="openAll">모두 펼치기</button><button type="button" class="closeAll">모두 접기</button></div>
 
@@ -498,7 +494,7 @@ body.txedit .addli{display:inline-block}
 </div></section>
 
 <!-- ════════ 연표 ════════ -->
-<section class="ms" id="chron"><div class="wrap">
+<section id="chron"><div class="wrap">
   <div class="sh"><span class="no">Annales</span><h2>연표</h2><p class="lead"><span class="src can">원작</span> 리버스: 1999 14장 기준 · <span class="src fan">드림</span> 설정</p></div>
   <ol class="tl">
     <li class="key"><div class="when"><b>6세기</b>5월 1일</div><div class="what"><h4>같은 날, 같은 배<span class="src fan">드림</span></h4><p>쌍둥이 오빠 모리엔 대신 5월제의 배에 실린 모르비드. 같은 배에 모드레드가 있었다.</p></div></li>
@@ -516,59 +512,75 @@ body.txedit .addli{display:inline-block}
   </ol>
 </div></section>
 
-<!-- ════════ 마도술 ════════ -->
-<section class="ms" id="arcanum"><div class="wrap">
-  <div class="sh"><span class="no">Ars</span><h2>마도술 비교</h2><p class="lead">불의 기사와 물의 언약</p></div>
+<section id="arcanum"><div class="wrap">
+  <div class="sh"><span class="no">Arcanum</span><h2>마도술 비교</h2><p class="lead">불을 붙이는 쪽과 운명을 거는 쪽</p></div>
+  <div class="vs" aria-hidden="true"><span></span><span>드레이크 · 야수 · 왕국의 헛된 꿈</span><span>타웰 · 천체 · 언약</span></div>
+  <div class="quote2"><span></span><p>반역의 검은 그 무엇도 불사르지 않는다. 오직 단 하나, 반역자라는 이름만을 태울 뿐.</p><p>언약은 그 무엇도 묶지 않는다. 오직 단 하나, 말한 자의 시간만을 묶을 뿐.</p></div>
 
-  <table class="mirror">
-    <thead><tr><th></th><th>드레이크</th><th>타웰</th></tr></thead>
-    <tbody>
-      <tr><th>영감</th><td class="d">야수</td><td class="t">천체</td></tr>
-      <tr><th>피해</th><td class="d">정신</td><td class="t">정신</td></tr>
-      <tr><th>역할</th><td class="d">서브 딜러 · 서포터</td><td class="t">딜러</td></tr>
-      <tr><th>매개체</th><td class="d">「왕국의 헛된 꿈」</td><td class="t">「언약」</td></tr>
-      <tr><th>핵심</th><td class="d">연소 · 여광</td><td class="t">금기 · 파멸 · 대가</td></tr>
-      <tr><th>주요 기술</th><td class="d">반역의 마음 · 반역의 길 · 독사의 불꽃 · 진실한 의지 · 가둘 수 없는 마음의 불꽃</td><td class="t">혀끝에 앉은 운명 · 아홉 번째 파도 · 두 갈래의 언약</td></tr>
-      <tr><th>불과 물</th><td class="d">가슴의 불꽃이 꺼지지 않는 한</td><td class="t">아홉 번째 파도가 닿는 곳까지</td></tr>
-      <tr><th>맹세</th><td class="d">서서 하는 맹세. 맹세에는 맹세로.</td><td class="t">말이 곧 운명. 거는 만큼 진다.</td></tr>
-      <tr><th>이름</th><td class="d">스스로 지은 이름. 버린 이름 모드레드.</td><td class="t">남이 지어 준 이름. 숨긴 이름 모르비드.</td></tr>
-      <tr><th>정해진 끝</th><td class="d">캄란 — 검이 품은 운명</td><td class="t">땅을 얻지 못하리라 — 바다가 건 운명</td></tr>
-      <tr><th>탈것</th><td class="d">오토바이</td><td class="t">그 옆의 사이드카</td></tr>
-    </tbody>
-  </table>
-
-  <p class="motto">타웰의 마도술 「팅게드」 — <b>거는 만큼 진다.</b> 값은 치를 때가 되어야 알 수 있다.</p>
-  <div class="rules">
-    <div class="rule"><h4>[금기]</h4><p>적에게 거는 운명. 대상이 공격하거나 술식을 쓰면 깨진다. 2턴 지속.</p></div>
-    <div class="rule"><h4>[파멸]</h4><p>금기가 깨지는 순간 터지는 추가 피해. 금기를 지키면 아무 일도 없고, 어기면 끝난다.</p></div>
-    <div class="rule"><h4>[대가]</h4><p>금기를 걸 때마다 타웰 자신에게 쌓인다. 1중첩마다 파멸 +6%, 최대 7중첩. 매 턴 중첩당 최대 체력 1%를 잃는다.</p></div>
+  <div class="crow"><p class="cl">주문 1</p>
+    <article class="cc d"><div class="cimg" data-slotbox><img data-slot="card-d1" data-cap="찰나의 들불" src="img/card-d1.webp" alt="찰나의 들불 카드" loading="lazy"></div><div><p class="ck">주문 1 · 디버프</p><h4>「찰나의 들불」</h4><p class="fl">과거의 환영과 오늘의 거짓말을 하나씩 끊어낸다.</p><ul><li>단일 공격, 200% / 300% / 500% 정신 피해</li><li>명중 시 목표에게 <b class="st">[연소]</b> 8 / 10 / 12스택</li><li>목표에게 <b class="st">[살무사 화염]</b> 3턴</li></ul></div></article>
+    <article class="cc t"><div class="cimg" data-slotbox><img data-slot="card-t1" data-cap="혀끝에 앉은 운명" src="img/card-t.webp" alt="혀끝에 앉은 운명 카드" loading="lazy"></div><div><p class="ck">주문 1 · 디버프</p><h4>「혀끝에 앉은 운명」</h4><p class="fl">말이 떨어지는 순간, 그것은 이미 운명이다.</p><ul><li>단일 공격, 200% / 300% / 500% 정신 피해</li><li>목표에게 <b class="st">[금기]</b> 부여</li><li>자신에게 <b class="st">[대가]</b> 1스택</li></ul></div></article>
+    <p class="cn">그는 불을 붙이고, 그녀는 운명을 건다. 한 번 붙으면 떨어지지 않는 것끼리.</p>
+  </div>
+  <div class="crow"><p class="cl">주문 2</p>
+    <article class="cc d"><div class="cimg" data-slotbox><img data-slot="card-d2" data-cap="진실만을 향하여" src="img/card-d2.webp" alt="진실만을 향하여 카드" loading="lazy"></div><div><p class="ck">주문 2 · 버프</p><h4>「진실만을 향하여」</h4><p class="fl">비판하고, 반역하고, 자기 자신마저 배신할 수 있어도, 오직 진실만은 배신할 수 없다.</p><ul><li>광역 강화, 모든 아군이 <b class="st">[진실한 의지]</b> 획득, 2턴</li><li>자신에게 <b class="st">[연소]</b> 12 / 14 / 16스택</li></ul></div></article>
+    <article class="cc t"><div class="cimg" data-slotbox><img data-slot="card-t2" data-cap="아홉 번째 파도" src="img/card-t.webp" alt="아홉 번째 파도 카드" loading="lazy"></div><div><p class="ck">주문 2 · 디버프</p><h4>「아홉 번째 파도」</h4><p class="fl">아홉 번째 파도가 닿는 곳까지가 이 세계의 끝이다.</p><ul><li>광역 공격, 80% / 120% / 200% 정신 피해</li><li>모든 적에게 <b class="st">[금기]</b> 부여. 3단계는 이미 금기가 걸린 대상의 <b class="st">[파멸]</b>을 1.5배로 쌓음</li><li>자신에게 <b class="st">[대가]</b> 2스택</li></ul></div></article>
+    <p class="cn">둘 다, 남에게 준 만큼 제 몸에 남는다. 그는 불을, 그녀는 값을.</p>
+  </div>
+  <div class="crow"><p class="cl">최종 술식</p>
+    <article class="cc d"><div class="cimg" data-slotbox><img data-slot="card-d3" data-cap="내 마음이 향하는 곳" src="img/card-d3.webp" alt="내 마음이 향하는 곳 카드" loading="lazy"></div><div><p class="ck">최종 술식</p><h4>「내 마음이 향하는 곳」</h4><p class="fl">그는 모든 것을 인정하지 않는다는 것만은 영원히 인정한다.</p><ul><li>자신 음송, <b class="st">[반역의 마음]</b> 상태 진입</li><li>자신의 진행도 +20</li></ul></div></article>
+    <article class="cc t"><div class="cimg" data-slotbox><img data-slot="card-t3" data-cap="두 갈래의 언약" src="img/card-t.webp" alt="두 갈래의 언약 카드" loading="lazy"></div><div><p class="ck">최종 술식</p><h4>「두 갈래의 언약」</h4><p class="fl">어느 쪽을 지켜도, 다른 쪽이 깨진다.</p><ul><li>단일 공격, 450% 정신 피해. 소모한 <b class="st">[대가]</b> 1스택마다 +15%</li><li>목표에게 서로 모순되는 <b class="st">[금기]</b> 둘을 동시에 걸어 <b class="st">[파멸]</b>이 두 번 터짐</li><li>사용 후 소모한 <b class="st">[대가]</b>만큼 체력 감소</li></ul></div></article>
+    <p class="cn">그는 시간을 들여 끓어오르고, 그녀는 단번에 끝낸다. 마음이 향하는 곳과, 갈라진 두 언약.</p>
   </div>
 
-  <div class="cards">
-    <div class="cc"><div class="ty">주문 1</div><h4>혀끝에 앉은 운명</h4><p>단일 대상 정신 피해 200 / 300 / 500%. 대상에게 [금기]를 건다.</p><p class="small">자신에게 [대가] +1</p></div>
-    <div class="cc"><div class="ty">주문 2</div><h4>아홉 번째 파도</h4><p>모든 적 정신 피해 80 / 120 / 200%. 모든 적에게 [금기]를 건다. 3성은 이미 금기가 걸린 대상의 파멸을 1.5배로 쌓는다.</p><p class="small">자신에게 [대가] +2</p></div>
-    <div class="cc ult"><div class="ty">최종 술식</div><h4>두 갈래의 언약</h4><p>대상에게 서로 모순되는 [금기] 두 개를 동시에 건다. 어느 쪽을 지켜도 다른 쪽이 깨지므로 [파멸]이 두 번 터진다. 정신 피해 450%, 소모한 [대가] 1중첩마다 +15%. 사용 후 소모한 대가만큼 체력을 잃는다.</p></div>
+  <div class="two">
+    <div class="pn d"><h3>핵심 상태<span>DRAKE</span></h3><ul>
+      <li><b class="st">[연소]</b> 매 턴 피해를 주고 받는 치유량을 줄이는 중첩형 디버프. 드레이크 자신은 연소 피해에 면역이며, 자기 몸의 연소는 줄지 않는다.</li>
+      <li><b class="st">[살무사 화염]</b> 목표의 피해 감면을 깎고, 목표가 공격받을 때마다 <b class="st">[연소]</b>가 더 붙는다.</li>
+      <li><b class="st">[진실한 의지]</b> 치명타 피해가 오르고, 드레이크의 피해 보너스 일부를 나눠 받는다(상한 있음).</li>
+      <li><b class="st">[반역의 마음]</b> 음송 상태. 진행도 0에서 시작하고 그동안 열정을 얻지 못한다. 진행도 100이 되면 다음 턴 시작에 <b class="st">[반역의 행보]</b>로 들어가고 자신의 <b class="st">[제어]</b>를 모두 지운다.</li>
+      <li><b class="st">[반역의 행보]</b> <b class="st">[제어]</b>에 면역. 아군 <b class="st">[여광]</b> 최대치가 늘어난다.</li>
+      <li><b class="st">[여광] · [가둘 수 없는 불꽃]</b> 적에게 <b class="st">[연소]</b>나 <b class="st">[빛무리]</b>가 붙을 때 쌓이는 불씨. 모이면 <b class="st">[가둘 수 없는 불꽃]</b>으로 터진다.</li>
+    </ul></div>
+    <div class="pn t"><h3>핵심 상태<span>TAWEL</span></h3><ul>
+      <li><b class="st">[금기]</b> 적에게 거는 운명. 대상이 공격하거나 술식을 쓰면 깨진다. 2턴.</li>
+      <li><b class="st">[파멸]</b> <b class="st">[금기]</b>가 깨지는 순간 터지는 추가 정신 피해. 지키면 아무 일도 없고, 어기면 끝난다.</li>
+      <li><b class="st">[대가]</b> <b class="st">[금기]</b>를 걸 때마다 타웰 자신에게 쌓인다. 1스택마다 <b class="st">[파멸]</b> +6%, 최대 7스택. 매 턴 스택당 최대 체력 1%를 잃는다.</li>
+      <li><b>규칙</b> 거는 만큼 진다. 그리고 값은 치를 때가 되어야 알 수 있다.</li>
+    </ul></div>
+    <div class="pn d"><h3>통찰 · 방화의 살무사<span>DRAKE</span></h3><ul>
+      <li><b>선각</b> 적에게 <b class="st">[연소]</b> <b class="st">[빛무리]</b>가 부여될 시 <b class="st">[여광]</b> 누적. 턴 종료 시 <b class="st">[연소]</b> 스택이 가장 높은 적이 결산 후 잃은 만큼 <b class="st">[연소]</b>를 다시 얻는다. 드레이크는 <b class="st">[연소]</b> 피해에 면역이고, 자신의 <b class="st">[연소]</b>는 줄지도 지워지지도 않는다. 턴 시작 시 <b class="st">[반역의 행보]</b> 상태면 보유한 <b class="st">[연소]</b> 1스택당 <b class="st">[여광]</b> 4포인트를 얻고 자신의 <b class="st">[연소]</b>를 모두 비운다.</li>
+      <li><b>통찰 Ⅰ</b> 턴 종료 시 <b class="st">[반역의 마음]</b> 상태면 진행도 +20, <b class="st">[반역의 행보]</b> 상태면 <b class="st">[가둘 수 없는 불꽃]</b> 1회 시전. <b class="st">[여광]</b> 캐릭터가 직접 행동할 때 <b class="st">[반역의 마음]</b> 상태면 진행도 +15, 아니면 드레이크 열정 +1.</li>
+      <li><b>통찰 Ⅱ</b> 전투 진입 시 주는 피해 8% 증가.</li>
+      <li><b>통찰 Ⅲ</b> 전투 진입 시 아군 <b class="st">[여광]</b> 캐릭터가 3명 이상이면 최종 술식이 행동 횟수를 소모하지 않음. 드레이크의 <b class="st">[연소]</b> 최대 스택 +5. 아군 <b class="st">[여광]</b> 캐릭터 공격으로 영감 반항력이 파괴되면 <b class="st">[여광]</b> 100포인트(턴당 1회).</li>
+    </ul></div>
+    <div class="pn t"><h3>통찰 · 팅게드<span>TAWEL</span></h3><ul>
+      <li><b>선각</b> 타웰의 모든 <b class="st">[금기]</b>는 깨질 때 <b class="st">[파멸]</b>을 일으킨다. <b class="st">[금기]</b>를 걸 때마다 자신에게 <b class="st">[대가]</b>가 쌓인다.</li>
+      <li><b>통찰 Ⅰ · 가라앉은 왕국의 종</b> <b class="st">[금기]</b>가 깨질 때마다 열정 +1.</li>
+      <li><b>통찰 Ⅱ · 땅을 얻지 못하리라</b> 전투 시작부터 지워지지 않는 <b class="st">[대가]</b> 1스택을 지닌다.</li>
+      <li><b>통찰 Ⅲ · 은빛 바퀴가 도는 밤</b> 4턴마다 거는 <b class="st">[금기]</b>는 해제되지 않으며, 그 <b class="st">[파멸]</b>은 반드시 치명타로 터진다.</li>
+    </ul></div>
+    <div class="pn d"><h3>형상<span>DRAKE</span></h3><ul>
+      <li><b>Lv.1</b> <b class="st">[반역의 행보]</b> 동안 <b class="st">[여광]</b> 최대치 450, <b class="st">[가둘 수 없는 불꽃]</b>에 필요한 <b class="st">[여광]</b> 150으로 감소. 드레이크의 <b class="st">[연소]</b> 최대 스택 30. 영감 반항력 파괴 시 얻는 <b class="st">[여광]</b> 185.</li>
+      <li><b>Lv.2</b> <b class="st">[진실한 의지]</b> 치명타 피해 60%, 피해 보너스 전환율 160%, 최대치 90%.</li>
+      <li><b>Lv.3</b> <b class="st">[살무사 화염]</b> 피해 감면 25% 감소, 공격받을 때 추가 <b class="st">[연소]</b> 2스택, <b class="st">[연소]</b> 최대 스택 20.</li>
+      <li><b>Lv.4</b> 「찰나의 들불」 240 / 360 / 600%. <b class="st">[가둘 수 없는 불꽃]</b> 1000%, 목표의 <b class="st">[연소]</b> 1스택당 마법 위력 1.2%.</li>
+      <li><b>Lv.5</b> <b class="st">[반역의 행보]</b> 동안 <b class="st">[여광]</b> 최대치 750, <b class="st">[연소]</b> 1스택당 <b class="st">[여광]</b> 6, 영감 반항력 파괴 시 <b class="st">[여광]</b> 325. <b class="st">[가둘 수 없는 불꽃]</b>은 <b class="st">[여광]</b> 10포인트마다 정신 피해 35% 증가.</li>
+    </ul></div>
+    <div class="pn t"><h3>형상<span>TAWEL</span></h3><ul>
+      <li><b>Lv.1</b> <b class="st">[금기]</b> 지속 3턴. 「혀끝에 앉은 운명」이 <b class="st">[금기]</b>를 두 번 건다.</li>
+      <li><b>Lv.2</b> <b class="st">[대가]</b> 최대 9스택, 스택당 체력 감소 0.5%로 완화.</li>
+      <li><b>Lv.3</b> <b class="st">[파멸]</b> 피해 +30%. 대신 받는 정신 피해 +10%.</li>
+      <li><b>Lv.4</b> 최종 술식의 <b class="st">[파멸]</b> 3회. 사용 시 열정 +2.</li>
+      <li><b>Lv.5 · 값을 치른 자</b> <b class="st">[대가]</b>가 더 이상 체력을 깎지 않는다. 스택마다 주는 피해 +5%, 받는 피해 −3%. 최종 술식 후 <b class="st">[대가]</b>가 절반 남는다. <b class="st">[파멸]</b>이 터지면 다른 적 하나에게 <b class="st">[금기]</b>가 옮겨 붙는다.</li>
+    </ul></div>
   </div>
-  <div class="cards ins">
-    <div class="cc"><div class="ty">통찰 I</div><h4>가라앉은 왕국의 종</h4><p>[금기]가 깨질 때마다 열정 +1.</p></div>
-    <div class="cc"><div class="ty">통찰 II</div><h4>땅을 얻지 못하리라</h4><p>전투 시작부터 지워지지 않는 [대가] 1중첩을 지닌다.</p></div>
-    <div class="cc"><div class="ty">통찰 III</div><h4>은빛 바퀴가 도는 밤</h4><p>4턴마다 거는 [금기]는 해제되지 않으며, 그 금기의 [파멸]은 반드시 치명타로 터진다.</p></div>
-  </div>
-  <div class="cc forms">
-    <div class="ty">형상</div>
-    <ol>
-      <li><b>Lv.1</b><span>[금기] 지속 3턴. 주문 1이 금기를 두 번 건다.</span></li>
-      <li><b>Lv.2</b><span>[대가] 최대 9중첩, 중첩당 체력 감소 0.5%로 완화.</span></li>
-      <li><b>Lv.3</b><span>[파멸] 피해 +30%. 대신 받는 정신 피해 +10%.</span></li>
-      <li><b>Lv.4</b><span>최종 술식의 [파멸] 3회. 사용 시 열정 +2.</span></li>
-      <li><b>Lv.5</b><span>「값을 치른 자」 — [대가]가 더 이상 체력을 깎지 않는다. 중첩마다 주는 피해 +5%, 받는 피해 −3%. 최종 술식 후 대가가 절반 남는다. [파멸]이 터지면 다른 적 하나에게 [금기]가 옮겨 붙는다.</span></li>
-    </ol>
-  </div>
+  <p class="small">드레이크의 스킬은 원작 한국어 표기 기준이고, 핵심 상태 설명은 요약입니다. 타웰의 마도술은 드림 설정입니다. 카드 그림 칸은 편집 모드에서 '사진 바꾸기'로 채울 수 있어요.</p>
 </div></section>
 
-<footer class="ms">
-  <div class="end">Hic manet. — 여기에 머무르다.</div>
-  <div>드웰 · Drake × Tawel · 리버스: 1999 드림</div>
+<footer>
+  <div class="end">Hic manet.</div>
+  <div>여기에 머무르다 · 드웰 · Drake × Tawel · 리버스: 1999 드림</div>
   <button type="button" id="edit">편집</button>
   <form id="edForm" hidden><input id="edTok" type="password" placeholder="GitHub 토큰 (비우고 저장하면 연결 해제)" autocomplete="off"><button type="submit">연결</button></form>
 </footer>
@@ -584,18 +596,11 @@ body.txedit .addli{display:inline-block}
 
 <script>
 {
-  // ── 신문지 → 양피지: 젖는 종이 구간을 지나며 바탕이 바뀐다 ──
-  const soak=document.getElementById('soak'),root=document.documentElement;
-  let tick=false;
-  const upd=()=>{tick=false;const r=soak.getBoundingClientRect();const p=Math.min(1,Math.max(0,(innerHeight*0.95-r.top)/(innerHeight*0.9+r.height*0.5)));root.style.setProperty('--v',p.toFixed(3))};
-  addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});
-  addEventListener('resize',upd);upd();
-
   // ── 확대 보기 ──
   const lb=document.getElementById('lb'),li=lb.querySelector('img'),lp=lb.querySelector('p');
   lb.addEventListener('click',()=>lb.classList.remove('on'));
   document.addEventListener('keydown',ev=>{if(ev.key==='Escape')lb.classList.remove('on')});
-  document.addEventListener('click',ev=>{if(ev.target.closest('.slotctl')||document.body.classList.contains('txedit'))return;const b=ev.target.closest('.zoom');if(!b)return;const im=b.tagName==='IMG'?b:b.querySelector('img');li.src=im.currentSrc||im.src;lp.textContent=b.dataset.cap||'';lb.classList.add('on')});
+  document.addEventListener('click',ev=>{if(ev.target.closest('.slotctl')||document.body.classList.contains('txedit'))return;const im=ev.target.closest('.fr img,.sd img,.pf img,.cimg img');if(!im)return;li.src=im.currentSrc||im.src;lp.textContent=im.dataset.cap||'';lb.classList.add('on')});
 
   // ── 서사 펼치기 ──
   document.querySelectorAll('section').forEach(s=>{const cs=[...s.querySelectorAll('.chap')];if(!cs.length)return;cs[0].open=true;
@@ -655,7 +660,7 @@ body.txedit .addli{display:inline-block}
   edForm.addEventListener('submit',ev=>{ev.preventDefault();const t=edTok.value.trim();try{t?localStorage.setItem('dwell.github',JSON.stringify({token:t})):localStorage.removeItem('dwell.github')}catch(e){}edTok.value='';edForm.hidden=true;location.reload()});
 
   // ── 글 고치기: 원래 글을 기준으로 바꾼 글을 data.json 의 text 에 저장 ──
-  const TX='.ears span,.mast .mt,.dateline span,.headline .kick,.headline h2,.headline .sub,.tags span,.col h3,.col p,.col .byline,.photo figcaption,.subj .lab,.subj h3,.subj .epi,.subj dt,.subj dd,.say,.toward,.soak p,.term h4,.term .ln,.term p,.chap summary span,.chap summary em,.folio p,.folio blockquote,.tl .when,.tl .what h4,.tl .what p,.mirror td,.mirror th,.motto,.rule h4,.rule p,.cc h4,.cc p,.cc .ty,.forms li span,.end';
+  const TX='.mid .eb,.mid .lead,.mid .sub,.tags span,.port figcaption strong,.port figcaption em,.strip span,.strip b,.strip em,.col .lab,.col h3,.col .epi,.col dt,.col dd,.say,.rel,.same span,.same i,.toward,.dlg,.term h4,.term .ln,.term p,.chap summary span,.chap summary em,.folio p,.folio blockquote,.tl .when,.tl .what h4,.tl .what p,.quote2 p,.cc .ck,.cc h4,.cc .fl,.cc li,.cn,.pn li,.small,.end';
   const txEls=[...document.querySelectorAll(TX)].filter(el=>!el.closest('.slotctl,#txBar,#edForm,nav'));
   const hash=s=>{let h=5381;for(let i=0;i<s.length;i++)h=(h*33^s.charCodeAt(i))>>>0;return 't'+h.toString(36)};
   const seen={};
@@ -668,7 +673,7 @@ body.txedit .addli{display:inline-block}
   const dirty=new Map(),dSize=new Map();let cur=null;
   const nDirty=()=>dirty.size+dSize.size;const cnt=()=>{txSave.textContent='저장 ('+nDirty()+')'};
   const setMode=on=>{document.body.classList.toggle('txedit',on);txEls.forEach(el=>{if(on)el.setAttribute('contenteditable','true');else el.removeAttribute('contenteditable')});txBtn.hidden=on;txSave.hidden=!on;txCancel.hidden=!on;fsBar.hidden=!on;cnt()};
-  const multi='.col p,.folio p,.folio blockquote,.term p,.tl .what p,.subj dd,.toward,.say,.soak p,.rule p,.cc p,.forms li span,.headline .sub';
+  const multi='.folio p,.folio blockquote,.term p,.tl .what p,.col dd,.toward,.say,.rel,.dlg,.mid .lead,.mid .sub,.cc li,.pn li,.cn,.quote2 p';
   txEls.forEach(el=>{el.addEventListener('focus',()=>{cur=el;showFs()});el.addEventListener('input',()=>{dirty.set(el.dataset.k,el);cnt()});
     el.addEventListener('click',ev=>{if(document.body.classList.contains('txedit')&&el.closest('summary'))ev.preventDefault()});
     el.addEventListener('keydown',ev=>{if(el.closest('summary')&&ev.key===' ')ev.stopPropagation();if(ev.key==='Enter'&&!ev.shiftKey&&!el.matches(multi)){ev.preventDefault();el.blur()}})});
