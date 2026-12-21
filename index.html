@@ -79,6 +79,7 @@ section{padding:70px 0 20px}
 
 /* ── 페어 시트: 파나모스 틀 ── */
 .sheet{background:rgba(17,19,19,.75);border:1px solid var(--line);padding:clamp(26px,3.6vw,48px) clamp(16px,3vw,44px) 34px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.85fr) minmax(0,1fr);gap:clamp(18px,2.2vw,32px)}
+.sheet>section{padding:0}
 .who{min-width:0}
 .wh{display:flex;align-items:flex-start;gap:12px;margin:0 0 14px}
 .eb{margin:0;font:italic 400 14px "IM Fell English",serif;letter-spacing:.06em}
@@ -88,7 +89,11 @@ section{padding:70px 0 20px}
 .tag{display:grid;place-items:center;width:44px;height:44px;margin-top:2px;background:var(--p2);border:1px solid var(--line);font:900 22px "Noto Serif KR",serif;flex:none}
 .who.d .tag{color:var(--d)}.who.t .tag{color:var(--t)}
 .photo{position:relative;margin:0 0 14px;border:1px solid var(--line);overflow:hidden;aspect-ratio:3/4;background:var(--p2)}
-.photo img{width:100%;height:100%;object-fit:cover;cursor:zoom-in}
+.photo>img{width:100%;height:100%;object-fit:cover;cursor:zoom-in}
+.chibi{position:absolute;right:4px;bottom:4px;height:46%;margin:0;z-index:2;pointer-events:none}
+.chibi img{height:100%;width:auto;filter:drop-shadow(0 6px 10px rgba(0,0,0,.75));pointer-events:auto;cursor:zoom-in;transition:transform .4s}
+.chibi img:hover{transform:translateY(-4px) rotate(-2deg)}
+.chibi .slotctl{left:auto;right:0;bottom:auto;top:-28px;pointer-events:auto}
 .who.d .photo{box-shadow:0 24px 50px -30px rgba(224,103,62,.5)}.who.t .photo{box-shadow:0 24px 50px -30px rgba(134,187,167,.45)}
 .chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
 .chip{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px 8px;background:var(--p2);border:1px solid var(--line);padding:9px 6px;font-size:12.5px;font-weight:600;letter-spacing:.06em;color:var(--sub)}
@@ -118,10 +123,10 @@ section{padding:70px 0 20px}
 .say.a small{color:var(--ds)}.say.b small{color:var(--ts)}
 .say::after{content:"";position:absolute;bottom:-11px;width:20px;height:20px;background:var(--p2);border:solid var(--line);border-width:0 1px 1px 0;transform:rotate(45deg)}
 .say.a::after{left:34px}.say.b::after{right:34px}
-.stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr) minmax(0,1fr);align-items:end;gap:8px}
+.stage{display:block}
 .stage figure{margin:0;display:grid;justify-items:center;position:relative}
 .stage img{height:clamp(200px,21vw,290px);width:auto;max-width:100%;object-fit:contain;cursor:zoom-in;filter:drop-shadow(0 10px 18px rgba(0,0,0,.6))}
-.arrows{display:grid;gap:20px;align-self:center}
+.arrows{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .arr{background:var(--p2);border:1px solid var(--line);padding:10px 12px;font-size:13px;line-height:1.6;margin:0}
 .arr small{display:block;font:italic 400 11.5px "IM Fell English",serif;letter-spacing:.06em}
 .arr.r{border-left:2px solid var(--d)}.arr.r small{color:var(--d)}
@@ -173,11 +178,11 @@ section{padding:70px 0 20px}
 
 /* ── 연표 ── */
 .tl{list-style:none;margin:0;padding:0;position:relative}
-.tl::before{content:"";position:absolute;left:150px;top:6px;bottom:6px;width:1px;background:linear-gradient(var(--t),var(--gold),var(--d))}
-.tl li{display:grid;grid-template-columns:150px 1fr;gap:28px;padding:12px 0;position:relative}
-.tl li::before{content:"";position:absolute;left:146px;top:21px;width:9px;height:9px;border-radius:50%;background:var(--bg);border:1px solid var(--sub)}
+.tl::before{content:"";position:absolute;left:168px;top:6px;bottom:6px;width:1px;background:linear-gradient(var(--t),var(--gold),var(--d))}
+.tl li{display:grid;grid-template-columns:150px 1fr;gap:40px;padding:12px 0;position:relative}
+.tl li::before{content:"";position:absolute;left:164px;top:21px;width:9px;height:9px;border-radius:50%;background:var(--bg);border:1px solid var(--sub)}
 .tl li.key::before{background:var(--gold);border-color:var(--gold)}
-.tl .when{text-align:right;font:italic 400 15px "IM Fell English",serif;color:var(--faint);padding-top:4px}
+.tl .when{text-align:right;overflow-wrap:anywhere;font:italic 400 15px "IM Fell English",serif;color:var(--faint);padding-top:4px}
 .tl .when b{display:block;font:700 15px "Noto Serif KR",serif;color:var(--ink);font-style:normal}
 .tl .what{font-size:15px;line-height:1.85}
 .tl .what h4{margin:0 0 2px;font:700 16px "Noto Serif KR",serif}
@@ -296,7 +301,7 @@ body.txedit [contenteditable]:focus{outline:2px solid var(--gold);background:rgb
 }
 @media (max-width:620px){
   .hgrid,.sheet{grid-template-columns:1fr}
-  .says{grid-template-columns:1fr}.stage{grid-template-columns:1fr 1fr}.arrows{grid-column:1/-1;order:3}.stage img{height:190px}
+  .says{grid-template-columns:1fr}.arrows{grid-template-columns:1fr}
   .vs,.quote2,.crow,.two{grid-template-columns:1fr}
   .vs{display:none}.quote2{display:none}
   .cc{grid-template-columns:100px 1fr}
@@ -348,7 +353,7 @@ body.txedit [contenteditable]:focus{outline:2px solid var(--gold);background:rgb
   <div class="sh"><span class="no">Pair sheet</span><h2>페어 시트</h2><p class="lead">같은 날 태어난 두 사람</p></div>
   <main class="sheet">
 <section class="who d">
-  <figure class="photo" data-slotbox><img src="img/drake-art.webp" alt="드레이크 프로필" data-cap="드레이크" data-slot="pf-drake" style="object-position:40% 15%"></figure>
+  <figure class="photo" data-slotbox><img src="img/drake-art.webp" alt="드레이크 프로필" data-cap="드레이크" data-slot="pf-drake" style="object-position:40% 15%"><figure class="chibi" data-slotbox><img src="img/drake-sd.webp" alt="드레이크 SD" data-cap="드레이크 SD" data-slot="sd-drake"></figure></figure>
   <div class="wh"><span class="tag" aria-hidden="true">A</span><div><p class="eb">Subject A</p><h3 class="whn">드레이크</h3><p class="whs">Drake · 「반역의 기사」<br>본래 이름 모드레드 · 그가 불태웠다</p></div></div>
   <div class="chips"><span class="chip" style="--c:#d9c27e"><i></i>HAIR<code>#D9C27E</code></span><span class="chip" style="--c:#6f9a72"><i></i>EYE<code>#6F9A72</code></span><span class="chip" style="--c:#e0673e"><i></i>ETC<code>#E0673E</code></span></div>
   <dl class="info"><div><dt>성별</dt><dd>남성</dd></div><div><dt>소속</dt><dd>XII 소대 · 크리오스 휘하 / 전 원탁의 기사</dd></div><div><dt>영감</dt><dd>야수 · 「왕국의 헛된 꿈」</dd></div><div><dt>생일</dt><dd>미상 · 1935.5.1을 두 번째 생일로</dd></div><div><dt>동물</dt><dd>매 (아다르 루흐 그윈)</dd></div><div><dt>체형</dt><dd>172cm</dd></div></dl>
@@ -362,12 +367,10 @@ body.txedit [contenteditable]:focus{outline:2px solid var(--gold);background:rgb
       <p class="say b"><small>타웰</small>"그 배, 진짜였어."</p>
     </div>
     <div class="stage">
-      <figure data-slotbox><img src="img/drake-sd.webp" alt="드레이크 SD" data-cap="드레이크 SD" data-slot="sd-drake"></figure>
       <div class="arrows">
         <p class="arr r"><small>DRAKE → TAWEL</small>같은 배의 아이를 표류하게 두지 않는다. 그 고집이 어느새 다른 것이 되었다.</p>
         <p class="arr l"><small>TAWEL → DRAKE</small>기다린 게 아니다. 그가 오고 나서야 시간이 흐르기 시작했다.</p>
       </div>
-      <figure data-slotbox><img src="img/tawel-sd.webp" alt="타웰 SD" data-cap="타웰 SD" data-slot="sd-tawel"></figure>
     </div>
     <div class="brief">
       <h4>페어 요약</h4>
@@ -390,7 +393,7 @@ body.txedit [contenteditable]:focus{outline:2px solid var(--gold);background:rgb
     </div>
   </section>
 <section class="who t">
-  <figure class="photo" data-slotbox><img src="img/tawel-portrait.webp" alt="타웰 프로필" data-cap="타웰" data-slot="pf-tawel" style="object-position:55% 15%"></figure>
+  <figure class="photo" data-slotbox><img src="img/tawel-portrait.webp" alt="타웰 프로필" data-cap="타웰" data-slot="pf-tawel" style="object-position:55% 15%"><figure class="chibi" data-slotbox><img src="img/tawel-sd.webp" alt="타웰 SD" data-cap="타웰 SD" data-slot="sd-tawel"></figure></figure>
   <div class="wh"><span class="tag" aria-hidden="true">B</span><div><p class="eb">Subject B</p><h3 class="whn">타웰</h3><p class="whs">Tawel · 「고요한」<br>본래 이름 모르비드 · 그는 모른다</p></div></div>
   <div class="chips"><span class="chip" style="--c:#141518"><i></i>HAIR<code>#141518</code></span><span class="chip" style="--c:#6e8a78"><i></i>EYE<code>#6E8A78</code></span><span class="chip" style="--c:#86bba7"><i></i>ETC<code>#86BBA7</code></span></div>
   <dl class="info"><div><dt>성별</dt><dd>여성</dd></div><div><dt>소속</dt><dd>XII 소대 · 비공식 동행 (장부에 없음)</dd></div><div><dt>영감</dt><dd>천체 · 「언약」 · 마도술 「팅게드」</dd></div><div><dt>생일</dt><dd>6세기의 5월 1일 · 그와 같은 날</dd></div><div><dt>동물</dt><dd>바다</dd></div><div><dt>체형</dt><dd>163cm</dd></div></dl>
